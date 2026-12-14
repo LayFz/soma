@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you reference or build upon SOMA in academic research, please cite our technical whitepaper below."
+title: "SOMA: Sparse Online Morphing Architecture — A Pure-C11 Non-Gradient Dual-Hemisphere Cortical Organism with Physical Synaptic Apoptosis, Guarded Mentor Internalization, and Syntactic Neurogenesis on Commodity CPUs"
+authors:
+  - alias: "LayFz"
+    name: "LayFz"
+    affiliation: "Independent Researcher"
+version: "14.0.0"
+doi: "10.5281/zenodo.25174816"
+date-released: "2026-12-14"
+url: "https://github.com/LayFz/soma"
+repository-code: "https://github.com/LayFz/soma"
+license: "PolyForm-Noncommercial-1.0.0"
+keywords:
+  - post-transformer
+  - non-gradient-plasticity
+  - cortical-minicolumns
+  - synaptic-apoptosis
+  - predictive-coding
+  - continual-learning
+  - pure-c11
+preferred-citation:
+  type: report
+  title: "SOMA v14.0: A Sovereign Pure-C11 Non-Gradient Dual-Hemisphere Cognitive Architecture Unifying 64-Bit SimHash SDRs, Higher-Order k-Ary Dendritic NMDA, Cerebellar Macro-Skills, First-Order Theory of Mind, Guarded Mentor Internalization, and Online Syntactic Neurogenesis on Commodity CPUs"
+  authors:
+    - name: "LayFz"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25174816"
+  institution: "CERN Zenodo Technical Note"
+  url: "https://doi.org/10.5281/zenodo.25174816"

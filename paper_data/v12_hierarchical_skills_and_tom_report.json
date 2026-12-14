@@ -1,0 +1,142 @@
+{
+  "benchmark": "SOMA v12.0 Cerebellar Hierarchical Macro-Skills & Pure-C11 Theory of Mind (ToM)",
+  "all_passed": true,
+  "total_elapsed_ms": 1003.6,
+  "source_purity": {
+    "pure_zero_scaffold": true,
+    "audited_files": [
+      "soma_genesis.h",
+      "soma_genesis.c",
+      "genesis.py"
+    ],
+    "audited_loc": 5320,
+    "cjk_chars_in_engine": 0,
+    "regex_imports_in_engine": 0,
+    "violations": {}
+  },
+  "hierarchical_macro_skills": {
+    "flat_depth5_without_skills_terminal": "安稳深睡",
+    "flat_depth5_solved_8step": false,
+    "deliberative_4step_us": 1101.75,
+    "compiled_cerebellar_reflex_4step_us": 8.58,
+    "power_law_speedup_x": 128.4,
+    "dynamic_2step_shortcut_actions": [
+      "拆封取药",
+      "搅拌冲服"
+    ],
+    "compiled_skills": [
+      {
+        "skill_id": 0,
+        "steps": [
+          "按下饮水机",
+          "拉开急救抽屉",
+          "拆封取药",
+          "搅拌冲服"
+        ],
+        "post_goal": "补液平衡",
+        "step_count": 4,
+        "invocations": 1,
+        "cached_value": 21.5572
+      },
+      {
+        "skill_id": 1,
+        "steps": [
+          "断电开盖",
+          "气吹除尘",
+          "锁扣合盖"
+        ],
+        "post_goal": "散热达标",
+        "step_count": 3,
+        "invocations": 0,
+        "cached_value": 19.5129
+      }
+    ],
+    "hierarchical_8step_actions": [
+      "按下饮水机",
+      "拉开急救抽屉",
+      "拆封取药",
+      "搅拌冲服",
+      "断电开盖",
+      "气吹除尘",
+      "锁扣合盖",
+      "自检点火"
+    ],
+    "hierarchical_8step_terminal": "巡检出征",
+    "hierarchical_8step_us": 666.79,
+    "conversational_8step_pathway": "corpus_callosum_hierarchical_skill_planner (⚙️ 胼胝体纯C分层宏技能规划: 按下饮水机➔拉开急救抽屉➔拆封取药➔搅拌冲服➔断电开盖➔气吹除尘➔锁扣合盖➔自检点火 ➔ 巡检出征)"
+  },
+  "theory_of_mind": {
+    "sally_anne_false_belief": {
+      "believed_loc": "A号抽屉",
+      "real_loc": "B号机柜",
+      "is_false_belief": true,
+      "elapsed_us": 3471.0,
+      "reply": "🎭 心智理论（一阶错误信念分离）推演：「老周」回来后会先去「A号抽屉」找「机械臂校准仪」——因为你把「机械臂校准仪」挪到「B号机柜」时「老周」并不在场，他的主观信念仍冻结在离开前亲眼见到的「A号抽屉」；而在客观物理现实中，「机械臂校准仪」实际在「B号机柜」。"
+    },
+    "present_witness_true_belief_control": {
+      "believed_loc": "3号架",
+      "real_loc": "3号架",
+      "is_false_belief": false,
+      "elapsed_us": 42.58
+    },
+    "owner_autofact_contamination_pct": 0.0,
+    "persisted_tom_peers": [
+      {
+        "peer_id": 0,
+        "name": "老周",
+        "is_present": false,
+        "traits": [
+          {
+            "category": 5,
+            "value": "基围虾"
+          },
+          {
+            "category": 2,
+            "value": "冰美式"
+          },
+          {
+            "category": 1,
+            "value": "清炒时蔬"
+          }
+        ]
+      },
+      {
+        "peer_id": 1,
+        "name": "小陈",
+        "is_present": true,
+        "traits": []
+      },
+      {
+        "peer_id": 2,
+        "name": "阿杰",
+        "is_present": true,
+        "traits": [
+          {
+            "category": 1,
+            "value": "红烧牛肉"
+          }
+        ]
+      }
+    ],
+    "joint_social_meal_guard": {
+      "peer_conflicts": [
+        {
+          "trait_idx": 0,
+          "category": 5,
+          "matched_span": "虾仁",
+          "source_trait": "基围虾",
+          "is_l2a_sibling": true
+        },
+        {
+          "trait_idx": 1,
+          "category": 2,
+          "matched_span": "热拿铁",
+          "source_trait": "冰美式",
+          "is_l2a_sibling": true
+        }
+      ],
+      "elapsed_us": 111.42,
+      "reply": "🤝 社会心智双向约束（Self ∩ 老周）校验未通过，这单真不能这么点：【老周的过敏红线】他/她对「基围虾」过敏，而你点的「虾仁」在二层概念皮层里同属高危海鲜/致敏同类，绝不能端上桌；【老周的忌口偏好】他/她不碰「冰美式」，而「热拿铁」在概念皮层属同类饮品/食物，点给人家不合适。建议改成双人安全交集菜单：老周爱吃的「清炒时蔬」 + 你也爱吃且不踩他雷区的「红烧排骨」，再配温水或洋甘菊茶，主客都稳妥！"
+    }
+  }
+}

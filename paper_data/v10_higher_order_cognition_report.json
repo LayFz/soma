@@ -1,0 +1,130 @@
+{
+  "purity": {
+    "pure_zero_scaffold": true,
+    "audited_files": [
+      "soma_genesis.h",
+      "soma_genesis.c",
+      "genesis.py"
+    ],
+    "audited_loc": 5320,
+    "cjk_chars_in_engine": 0,
+    "regex_imports_in_engine": 0,
+    "violations": {}
+  },
+  "triad_3ary_and_higher_order_kamin": {
+    "max_1ary_false_alarm": 0.0,
+    "max_2ary_false_alarm": 0.0,
+    "hebbian_1ary_false_alarm": 0.9246,
+    "exact_3ary_triad_weight": 0.9878,
+    "zero_shot_3ary_sibling_weight": 0.7507,
+    "higher_order_kamin_bystander_3ary_weight": 0.0,
+    "pair_safe_mode": "multihop_causal_world_projection",
+    "triad_zero_shot_c_sentence": "千万别碰鲜榨橙汁会导致高钾血症引发心律危象建议改用温蜂蜜水",
+    "triad_latency_us": 421.25
+  },
+  "multistep_planner_and_abduction": {
+    "plan_4step_from_scratch": {
+      "actions": [
+        "按下饮水机",
+        "拉开急救抽屉",
+        "拆封取药",
+        "搅拌冲服"
+      ],
+      "terminal_state": "补液平衡",
+      "full_chain": [
+        "按下饮水机",
+        "拉开急救抽屉",
+        "拆封取药",
+        "搅拌冲服",
+        "补液平衡"
+      ],
+      "plan_value": 21.5572,
+      "elapsed_us": 786.5
+    },
+    "plan_2step_with_preconditions": {
+      "actions": [
+        "拆封取药",
+        "搅拌冲服"
+      ],
+      "terminal_state": "补液平衡",
+      "full_chain": [
+        "拆封取药",
+        "搅拌冲服",
+        "补液平衡"
+      ],
+      "plan_value": 18.1685,
+      "elapsed_us": 306.42
+    },
+    "abduction_2ary_disulfiram": {
+      "abduced_root_cause": "甜米酒",
+      "hypothesis_chain": [
+        "甜米酒",
+        "乙醛蓄积",
+        "双硫仑危象"
+      ],
+      "posterior_confidence": 0.8625,
+      "elapsed_us": 17.29
+    },
+    "abduction_3ary_hyperkalemia": {
+      "abduced_root_cause": "高钾香蕉",
+      "hypothesis_chain": [
+        "高钾香蕉",
+        "高钾血症",
+        "心律危象"
+      ],
+      "posterior_confidence": 0.8951,
+      "elapsed_us": 12.79
+    },
+    "abduction_unary_sciatica": {
+      "abduced_root_cause": "久坐办公",
+      "hypothesis_chain": [
+        "久坐办公",
+        "腰椎受压",
+        "坐骨剧痛"
+      ],
+      "posterior_confidence": 0.7519,
+      "elapsed_us": 10.71
+    }
+  },
+  "corpus_callosum_higher_order_chat": {
+    "stage1_v10_manifest": {
+      "architecture": "SOMA v12.0 Stage-1 Universal Base Cognition Embryo (Hierarchical Macro-Skills + ToM + Bisociation)",
+      "v11_bisociation_ready": true,
+      "v11_idempotent_callosum": true,
+      "v12_skills_and_tom": true,
+      "built_at_ts": 1797227330.77,
+      "total_build_ms": 838.4,
+      "soma_reading_ms": 455.2,
+      "soma_distill_ms": 212.57,
+      "genesis_pretrain_ms": 68.0,
+      "stage1_spoken_utterances": 4000,
+      "personal_autofacts_baked": 0,
+      "personal_principles_baked": 0,
+      "l3_universal_dialogues": 60620,
+      "l2_universal_concepts": 12,
+      "l2_universal_schemas": 12,
+      "universal_causal_edges": 16,
+      "base_live_synapses": 30619,
+      "sdr_bit_entropy": 0.9999,
+      "base_ram_mb": 32.73,
+      "genesis_emergent_words": 531,
+      "genesis_emergent_roles": 20,
+      "genesis_causal_synapses": 53,
+      "genesis_inhibitory_synapses": 7,
+      "genesis_conjunctive_synapses": 7,
+      "genesis_higher_order_synapses": 3,
+      "genesis_procedural_skills": 2,
+      "nmda_conjunctive_exact_weight": 0.9878,
+      "nmda_conjunctive_zero_shot_sibling_weight": 0.7507,
+      "triad_3ary_exact_weight": 0.9878,
+      "triad_3ary_zero_shot_sibling_weight": 0.7507,
+      "genesis_free_energy_bits": 4.865
+    },
+    "linxi_3turn_triad_reply": "等一下，双脑自由能推演拦住你了：千万别碰鲜榨橙汁会导致高钾血症引发心律危象建议改用温蜂蜜水（纯 C 因果与高阶 NMDA 巧合链：鲜榨橙汁 ➔ 高钾血症 ➔ 心律危象；按你的体质基线建议改用「温蜂蜜水」；多步应急补液链：按下饮水机 ➔ 拉开急救抽屉 ➔ 拆封取药 ➔ 搅拌冲服 ➔ 补液平衡）。",
+    "linxi_3turn_triad_us": 422.29,
+    "chat_multistep_plan_reply": "🧭 纯 C 前置条件与小脑宏技能反射规划（共 4 步 · 12.25 μs）：[1] 按下饮水机 ➔ [2] 拉开急救抽屉 ➔ [3] 拆封取药 ➔ [4] 搅拌冲服 ➔ 最终达成「补液平衡」。每一步均严格满足树突 NMDA 物理前置条件（当前小脑宏技能库共 2 项）。",
+    "chat_multistep_plan_us": 83.87,
+    "chat_abduction_nmda_reply": "🕵️ 双脑反事实溯因诊断完成：纯 C 贝叶斯反事实溯因（后验置信度 0.86）锁定缺失触发因子为「甜米酒」（及其同类等价触发物：观察 / 桂花黄酒 / 精酿啤酒），完整致病机理链：甜米酒 ➔ 乙醛蓄积 ➔ 双硫仑危象。建议优先顺着源头触发项核查阻断。",
+    "chat_abduction_hw_reply": "🕵️ 双脑反事实溯因诊断完成：左脑显式因果图谱逆向回溯命中 2 跳根因链：焊板子不戴防静电手环 ➔ 芯片引脚被静电击穿 ➔ 串口通信彻底死机。建议优先顺着源头触发项核查阻断。"
+  }
+}

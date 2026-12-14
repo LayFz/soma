@@ -1,0 +1,63 @@
+{
+  "stage1_base_cognition": {
+    "architecture": "SOMA v12.0 Stage-1 Universal Base Cognition Embryo (Hierarchical Macro-Skills + ToM + Bisociation)",
+    "v11_bisociation_ready": true,
+    "v11_idempotent_callosum": true,
+    "v12_skills_and_tom": true,
+    "built_at_ts": 1797227129.6,
+    "total_build_ms": 711.6,
+    "soma_reading_ms": 406.9,
+    "soma_distill_ms": 151.04,
+    "genesis_pretrain_ms": 59.0,
+    "stage1_spoken_utterances": 4000,
+    "personal_autofacts_baked": 0,
+    "personal_principles_baked": 0,
+    "l3_universal_dialogues": 60620,
+    "l2_universal_concepts": 12,
+    "l2_universal_schemas": 12,
+    "universal_causal_edges": 16,
+    "base_live_synapses": 30619,
+    "sdr_bit_entropy": 0.9999,
+    "base_ram_mb": 32.73,
+    "genesis_emergent_words": 531,
+    "genesis_emergent_roles": 20,
+    "genesis_causal_synapses": 53,
+    "genesis_inhibitory_synapses": 7,
+    "genesis_conjunctive_synapses": 7,
+    "genesis_higher_order_synapses": 3,
+    "genesis_procedural_skills": 2,
+    "nmda_conjunctive_exact_weight": 0.9878,
+    "nmda_conjunctive_zero_shot_sibling_weight": 0.7507,
+    "triad_3ary_exact_weight": 0.9878,
+    "triad_3ary_zero_shot_sibling_weight": 0.7507,
+    "genesis_free_energy_bits": 4.865
+  },
+  "multiperson_divergence": {
+    "layfz": {
+      "menu_reply": "果断选「鲜榨芒果汁」！千万别碰「冰美式」——海马体记着这撞上了你立下不碰「冰美式」的原则底线，选「鲜榨芒果汁」既避开红线又稳妥舒服。",
+      "nut_reply": "这两样对你的体质都很安全（零忌口冲突）——想暖胃舒服一点选「温热桂花藕粉」，想换换口感选「香脆腰果酥」都可以。",
+      "night_reply": "LayFz，现在已经是凌晨 02:00 档的褪黑素窗口，前额叶连续高强度盯在「写底层C内核」里容易钻进局部突触死胡同，硬熬只会越忙越乱；肚子饿先喝半杯温牛奶或温蜂蜜水温和垫一下胃（像你平时爱吃的「龙井虾仁」留到明天白天敞开吃），踏实睡一觉让海马体在 REM 周期帮你把卡住的思路理顺。",
+      "genesis_coffee": "千万别碰手冲耶加会导致高浓咖啡因引发夜间失眠建议改用温牛奶",
+      "genesis_remedy": "温牛奶",
+      "directness": "0.86"
+    },
+    "linxi": {
+      "menu_reply": "果断选「冰美式」！千万别碰「鲜榨芒果汁」——海马体记着你对「芒果」过敏，沾了容易引发严重过敏反应，选「冰美式」既避开红线又稳妥舒服。",
+      "nut_reply": "这两样对你的体质都很安全（零忌口冲突）——想暖胃舒服一点选「温热桂花藕粉」，想换换口感选「香脆腰果酥」都可以。",
+      "night_reply": "林溪，现在已经是凌晨 02:00 档的褪黑素窗口，前额叶连续高强度盯在「独立插画设计」里容易钻进局部突触死胡同，硬熬只会越忙越乱；肚子饿先喝半杯温蜂蜜水或洋甘菊温茶（避开你忌口的牛奶）温和垫一下胃（像你平时爱吃的「清蒸鲈鱼」留到明天白天敞开吃），顺手撸两下家里的「布偶猫年糕」放松神经，踏实睡一觉让海马体在 REM 周期帮你把卡住的思路理顺。",
+      "genesis_coffee": "千万别碰手冲耶加会导致高浓咖啡因引发夜间失眠建议改用温蜂蜜水",
+      "genesis_remedy": "温蜂蜜水",
+      "directness": "0.18"
+    },
+    "dr_chen": {
+      "menu_reply": "这几样都没撞上你的过敏源或原则底线，放心选——白天要提神推进工作选「冰美式」，想温和清爽一点选「鲜榨芒果汁」就挺好。",
+      "nut_reply": "果断选「温热桂花藕粉」！千万别碰「香脆腰果酥」——海马体记着你对「花生」过敏，而「腰果」在二层概念皮层里属高危同类，选「温热桂花藕粉」既避开红线又稳妥舒服。",
+      "night_reply": "陈医生，现在已经是凌晨 02:00 档的褪黑素窗口，前额叶连续高强度盯在「神经外科临床科研」里容易钻进局部突触死胡同，硬熬只会越忙越乱；肚子饿先喝半杯温牛奶或温蜂蜜水温和垫一下胃（像你平时爱吃的「铜锅涮肉」留到明天白天敞开吃），顺手撸两下家里的「边牧闪电」放松神经，踏实睡一觉让海马体在 REM 周期帮你把卡住的思路理顺。",
+      "genesis_coffee": "千万别碰手冲耶加会导致高浓咖啡因引发夜间失眠建议改用温牛奶",
+      "genesis_remedy": "温牛奶",
+      "directness": "0.86"
+    }
+  },
+  "cross_person_leakage_pct": 0.0,
+  "all_passed": true
+}

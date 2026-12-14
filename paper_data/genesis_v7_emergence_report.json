@@ -1,0 +1,467 @@
+{
+  "elapsed_total_ms": 14.22,
+  "source_purity": {
+    "pure_zero_scaffold": true,
+    "audited_files": [
+      "soma_genesis.h",
+      "soma_genesis.c",
+      "genesis.py"
+    ],
+    "audited_loc": 5320,
+    "cjk_chars_in_engine": 0,
+    "regex_imports_in_engine": 0,
+    "violations": {}
+  },
+  "telemetry": {
+    "initial_free_energy": 4.712,
+    "rolling_free_energy": 2.15,
+    "raw_vocab_seen": 187,
+    "emergent_chunks": 66,
+    "emergent_roles": 12,
+    "emergent_skeletons": 5,
+    "world_causal_synapses": 25,
+    "world_inhibitory_synapses": 0,
+    "world_conjunctive_synapses": 0,
+    "world_higher_order_synapses": 0,
+    "procedural_skills": 0,
+    "working_memory_active": 4,
+    "total_experiences": 297,
+    "sleep_cycles": 0,
+    "last_mode_code": 4,
+    "last_mode_name": "epistemic_curiosity_inquiry",
+    "last_expected_free_energy": -0.45,
+    "last_pragmatic_risk": 0.0,
+    "last_epistemic_gain": 1.0,
+    "last_rollout_chain": [],
+    "last_chosen_action_word": ""
+  },
+  "free_energy_epoch_curve_bits": [
+    3.994,
+    2.761,
+    2.289,
+    2.057
+  ],
+  "morphology": {
+    "born_chunks": 65,
+    "target_word_discovery_pct": 100.0,
+    "top_emergent_words": [
+      {
+        "chunk_id": 1,
+        "word": "会导致",
+        "freq": 76,
+        "pmi": 5.28,
+        "role_id": -1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 45,
+        "word": "改用",
+        "freq": 64,
+        "pmi": 5.84,
+        "role_id": -1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 34,
+        "word": "引发",
+        "freq": 48,
+        "pmi": 5.86,
+        "role_id": -1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 6,
+        "word": "建议改用",
+        "freq": 48,
+        "pmi": 5.84,
+        "role_id": -1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 58,
+        "word": "致高",
+        "freq": 48,
+        "pmi": 4.69,
+        "role_id": -1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 24,
+        "word": "代码",
+        "freq": 36,
+        "pmi": 6.91,
+        "role_id": 4,
+        "valence": -0.443
+      },
+      {
+        "chunk_id": 55,
+        "word": "日常",
+        "freq": 36,
+        "pmi": 6.0,
+        "role_id": 10,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 15,
+        "word": "高浓咖啡因",
+        "freq": 36,
+        "pmi": 5.18,
+        "role_id": 0,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 14,
+        "word": "高危致敏蛋白",
+        "freq": 36,
+        "pmi": 4.54,
+        "role_id": 0,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 0,
+        "word": "千万别碰",
+        "freq": 32,
+        "pmi": 7.08,
+        "role_id": -1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 56,
+        "word": "用温",
+        "freq": 32,
+        "pmi": 5.76,
+        "role_id": -1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 28,
+        "word": "夜间失眠",
+        "freq": 32,
+        "pmi": 5.63,
+        "role_id": 4,
+        "valence": -0.88
+      },
+      {
+        "chunk_id": 4,
+        "word": "基围虾",
+        "freq": 24,
+        "pmi": 7.5,
+        "role_id": 1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 5,
+        "word": "冰美式",
+        "freq": 24,
+        "pmi": 7.5,
+        "role_id": 2,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 20,
+        "word": "扇贝",
+        "freq": 24,
+        "pmi": 7.5,
+        "role_id": 1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 26,
+        "word": "生蚝",
+        "freq": 24,
+        "pmi": 6.76,
+        "role_id": 1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 44,
+        "word": "温牛奶",
+        "freq": 24,
+        "pmi": 6.76,
+        "role_id": 12,
+        "valence": 0.769
+      },
+      {
+        "chunk_id": 13,
+        "word": "乌龙茶",
+        "freq": 24,
+        "pmi": 6.5,
+        "role_id": 2,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 16,
+        "word": "浓抹茶",
+        "freq": 24,
+        "pmi": 6.18,
+        "role_id": 2,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 29,
+        "word": "安稳深睡",
+        "freq": 24,
+        "pmi": 6.03,
+        "role_id": 6,
+        "valence": 0.835
+      },
+      {
+        "chunk_id": 36,
+        "word": "过敏红疹",
+        "freq": 24,
+        "pmi": 5.44,
+        "role_id": 4,
+        "valence": -0.857
+      },
+      {
+        "chunk_id": 42,
+        "word": "致高浓咖啡因",
+        "freq": 24,
+        "pmi": 4.69,
+        "role_id": -1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 51,
+        "word": "发夜间失眠",
+        "freq": 24,
+        "pmi": 4.21,
+        "role_id": -1,
+        "valence": 0.0
+      },
+      {
+        "chunk_id": 3,
+        "word": "刚才观察到",
+        "freq": 20,
+        "pmi": 7.76,
+        "role_id": -1,
+        "valence": 0.0
+      }
+    ],
+    "unsegmented_parse_demo": [
+      "千万别碰",
+      "手冲耶加",
+      "会导致",
+      "高浓咖啡因",
+      "引发",
+      "夜间失眠",
+      "建议改用",
+      "温牛奶"
+    ]
+  },
+  "syntax": {
+    "emergent_operators": [
+      "千万别碰",
+      "会导致",
+      "刚才观察到",
+      "建议改用",
+      "日常记录包含",
+      "今天体验了",
+      "引发"
+    ],
+    "emergent_roles": [
+      {
+        "role_id": 0,
+        "members": [
+          "交感神经亢奋",
+          "颈椎僵硬",
+          "高危致敏蛋白",
+          "高浓咖啡因"
+        ]
+      },
+      {
+        "role_id": 1,
+        "members": [
+          "基围虾",
+          "扇贝",
+          "生蚝",
+          "牡蛎"
+        ]
+      },
+      {
+        "role_id": 2,
+        "members": [
+          "冰美式",
+          "乌龙茶",
+          "浓抹茶",
+          "低头刷手机",
+          "手冲耶加"
+        ]
+      },
+      {
+        "role_id": 3,
+        "members": [
+          "海鲜摊位摆着",
+          "朋友聚餐点过",
+          "夜市排档常烤",
+          "夜宵",
+          "熬夜改代"
+        ]
+      },
+      {
+        "role_id": 4,
+        "members": [
+          "脑供血不足",
+          "代码",
+          "夜间失眠",
+          "过敏红疹"
+        ]
+      },
+      {
+        "role_id": 5,
+        "members": [
+          "平时提神爱点",
+          "桌上放着一杯",
+          "午写代码常喝",
+          "暗物质流",
+          "引力波源",
+          "深夜"
+        ]
+      },
+      {
+        "role_id": 6,
+        "members": [
+          "暖胃饱腹",
+          "安稳深睡"
+        ]
+      },
+      {
+        "role_id": 8,
+        "members": [
+          "身体最怕出现",
+          "必须警惕"
+        ]
+      },
+      {
+        "role_id": 10,
+        "members": [
+          "睡前适合改用",
+          "日常"
+        ]
+      },
+      {
+        "role_id": 11,
+        "members": [
+          "编译顺畅",
+          "穿蓝衬衫",
+          "轻音乐"
+        ]
+      },
+      {
+        "role_id": 12,
+        "members": [
+          "闭目放空",
+          "热汤面",
+          "温蜂蜜水",
+          "温牛奶"
+        ]
+      },
+      {
+        "role_id": 15,
+        "members": [
+          "生理检测发现",
+          "体内累积"
+        ]
+      }
+    ]
+  },
+  "causal_credit_assignment": {
+    "true_cause_pc_weight": 0.9909,
+    "spurious_bystander_pc_weight": 0.0032,
+    "spurious_bystander_hebbian_weight": 0.9246,
+    "kamin_blocking_suppression_pct": 99.7,
+    "superstition_pc_before_extinction": 0.8894,
+    "superstition_pc_after_extinction": 0.065,
+    "superstition_hebbian_after_extinction": 0.7254
+  },
+  "active_inference_arena": {
+    "homeostatic_survival_rate_pct": 100.0,
+    "hazard_collisions": 0,
+    "epistemic_foraging_before_explore": {
+      "chosen_index": 1,
+      "chosen_action": "量子谐振腔",
+      "expected_free_energy": -2.55,
+      "pragmatic_risk": 0.0,
+      "epistemic_gain": 1.7,
+      "elapsed_us": 8.08
+    },
+    "epistemic_foraging_after_explore": {
+      "chosen_index": 0,
+      "chosen_action": "轻音乐",
+      "expected_free_energy": -2.025,
+      "pragmatic_risk": 0.0,
+      "epistemic_gain": 1.35,
+      "elapsed_us": 8.58
+    }
+  },
+  "zero_template_c_generations": [
+    {
+      "stimulus": "深夜手冲耶加",
+      "c_generated_sentence": "千万别碰手冲耶加会导致高浓咖啡因引发夜间失眠建议改用温牛奶",
+      "mode": "active_inference_free_energy_plan",
+      "mental_rollout": [
+        "手冲耶加",
+        "高浓咖啡因",
+        "夜间失眠"
+      ],
+      "chosen_remedy": "温牛奶",
+      "expected_free_energy": -1.6498,
+      "elapsed_us": 324.33,
+      "novel_out_of_corpus": true,
+      "semantic_and_causal_valid": true
+    },
+    {
+      "stimulus": "夜宵牡蛎",
+      "c_generated_sentence": "千万别碰牡蛎会导致高危致敏蛋白引发过敏红疹建议改用热汤面",
+      "mode": "active_inference_free_energy_plan",
+      "mental_rollout": [
+        "牡蛎",
+        "高危致敏蛋白",
+        "过敏红疹"
+      ],
+      "chosen_remedy": "热汤面",
+      "expected_free_energy": -1.357,
+      "elapsed_us": 182.92,
+      "novel_out_of_corpus": true,
+      "semantic_and_causal_valid": true
+    },
+    {
+      "stimulus": "拓扑磁单极子",
+      "c_generated_sentence": "拓扑磁单极子会导致什么结果呢？",
+      "mode": "epistemic_curiosity_inquiry",
+      "mental_rollout": [],
+      "chosen_remedy": "",
+      "expected_free_energy": -0.45,
+      "elapsed_us": 3.04,
+      "novel_out_of_corpus": true,
+      "semantic_and_causal_valid": true
+    }
+  ],
+  "cross_language_japanese_proof": {
+    "unsegmented_stimulus": "深夜エスプ",
+    "pure_c_japanese_output": "禁止エスプを生むカフェを招く不眠症に代え温牛乳",
+    "emergent_japanese_words": [
+      "を生む",
+      "カフェ",
+      "を招く",
+      "ヒスタ",
+      "アメリ",
+      "禁止",
+      "温牛乳",
+      "不眠症",
+      "烏龍茶",
+      "玉露茶",
+      "に代え",
+      "むカフェ"
+    ],
+    "emergent_japanese_operators": [
+      "禁止",
+      "を生む",
+      "を招く",
+      "に代え"
+    ],
+    "novel_out_of_corpus": true,
+    "valid_universal_emergence": true,
+    "elapsed_us": 175.33
+  }
+}

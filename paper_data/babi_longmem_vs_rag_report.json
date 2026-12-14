@@ -1,0 +1,57 @@
+{
+  "benchmark": "SOMA_vs_Vector_RAG_200_Episode_bAbI_LongMem_Suite",
+  "total_episodes": 200,
+  "overall_accuracy_pct": {
+    "soma_pure_c11": 100.0,
+    "append_only_vector_rag_top1": 14.5,
+    "recency_weighted_vector_rag_top3": 54.0
+  },
+  "soma_median_task_latency_us": 11.97,
+  "tasks": {
+    "T1_temporal_state_overwrite": {
+      "episodes": 40,
+      "soma_acc_pct": 100.0,
+      "rag_top1_acc_pct": 5.0,
+      "rag_recency_acc_pct": 100.0,
+      "soma_median_us": 11.97,
+      "rag_top1_median_us": 101.85,
+      "rag_recency_median_us": 82.1
+    },
+    "T2_non_monotonic_allergy_retraction": {
+      "episodes": 40,
+      "soma_acc_pct": 100.0,
+      "rag_top1_acc_pct": 17.5,
+      "rag_recency_acc_pct": 95.0,
+      "soma_median_us": 9.46,
+      "rag_top1_median_us": 89.76,
+      "rag_recency_median_us": 75.28
+    },
+    "T3_disjoint_3hop_causal_deduction": {
+      "episodes": 40,
+      "soma_acc_pct": 100.0,
+      "rag_top1_acc_pct": 0.0,
+      "rag_recency_acc_pct": 25.0,
+      "soma_median_us": 76.14,
+      "rag_top1_median_us": 135.08,
+      "rag_recency_median_us": 104.08
+    },
+    "T4_sally_anne_false_belief_tom": {
+      "episodes": 40,
+      "soma_acc_pct": 100.0,
+      "rag_top1_acc_pct": 50.0,
+      "rag_recency_acc_pct": 50.0,
+      "soma_median_us": 14.23,
+      "rag_top1_median_us": 73.52,
+      "rag_recency_median_us": 47.06
+    },
+    "T5_referential_rpe_rule_pruning": {
+      "episodes": 40,
+      "soma_acc_pct": 100.0,
+      "rag_top1_acc_pct": 0.0,
+      "rag_recency_acc_pct": 0.0,
+      "soma_median_us": 3.04,
+      "rag_top1_median_us": 67.25,
+      "rag_recency_median_us": 49.25
+    }
+  }
+}

@@ -1,0 +1,321 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.76in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\columnsep}{0.25in}
+
+\title{\textbf{SOMA v14.0: A Sovereign Pure-C11 Non-Gradient Dual-Hemisphere Cognitive Architecture Unifying 64-Bit SimHash SDRs, Higher-Order $k$-Ary Dendritic NMDA, Cerebellar Macro-Skills, First-Order Theory of Mind, Guarded Mentor Internalization, and Online Syntactic Neurogenesis on Commodity CPUs}}
+
+\author{
+  LayFz \\
+  Independent Researcher \\
+  \href{https://github.com/LayFz/soma}{\texttt{https://github.com/LayFz/soma}} \\
+  \href{https://doi.org/10.5281/zenodo.25174816}{\texttt{DOI:\ 10.5281/zenodo.25174816}}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern conversational agents rely almost exclusively on frozen billion-parameter Transformer matrices augmented with external Retrieval-Augmented Generation (RAG) databases and cron timers. Once deployed, their underlying weights remain static: inference produces zero structural neurogenesis, forgetting cannot physically reclaim memory, and continual adaptation requires costly GPU backpropagation. We present \textbf{SOMA} (\emph{Sparse Online Morphing Architecture}, v14.0), a $100\%$ sovereign pure-C11 ($225\text{ KB}$ compiled dual-hemisphere binary, $11{,}741$ C11 LOC with $0$ hardcoded domain characters), zero-backpropagation cognitive system running natively on a single commodity CPU core within a $32.5\text{--}32.8\text{ MB}$ RAM footprint. SOMA couples two pure-C11 hemispheres across a bidirectional \textbf{Corpus Callosum}: (1) a \textbf{Left Cortical-Hippocampal \& Social Theory-of-Mind Hemisphere} combining $1{,}048{,}576$ event-sparse minicolumn neurons with cascade metaplasticity armor, physical \texttt{free()} heap apoptosis, $64$-bit lateral-inhibition-centered SimHash SDRs ($0.9999\text{ bits/bit}$ entropy), $4$-hop BFS world-model dissonance, \textbf{Koestler Structural Bisociation} with non-hallucinating quarantine armor ($S_{\text{dream}}=0.18 < 0.25$), \textbf{First-Order Theory of Mind (Sally-Anne False-Belief Separation \& $\text{Self}\cap\text{Peer}$ Joint Social Arbitration)}, and WAND-pruned $60{,}620$-dialogue Reflective Random Indexing; and (2) a \textbf{Right Zero-Scaffold Predictive-Coding Hemisphere (\texttt{SOMA-Genesis}, $5{,}320$ audited LOC containing $0$ hardcoded natural-language characters and $0$ regexes)} that induces word boundaries, proto-POS roles, Kamin causal blocking ($99.7\%$), GABAergic inhibition ($W=-0.89$), \textbf{Occam-gated $k$-ary ($2 \le k \le 4$) Dendritic NMDA Coincidence} ($W_{3\text{-ary}}=0.988$, $0.0$ solo/pairwise false alarms), \textbf{Topological Cross-Domain Dream Invention} ($403.0\ \mu\text{s}$), \textbf{STRIPS-Regressed Cerebellar Procedural Macro-Skill Crystallization} ($370.5\times$ Power-Law speedup to $1.96\ \mu\text{s}$ and $8$-primitive-step composite hierarchical planning in $528.6\ \mu\text{s}$ ARM64 / $218.7\ \mu\text{s}$ x86\_64 within a $5$-jump horizon), and \textbf{Bayesian Counterfactual Abduction} ($12.5\ \mu\text{s}$). A \textbf{Two-Stage Developmental Protocol} forks isolated per-person brains in $11.8\text{ ms}$ ($0.0\%$ cross-leakage). In v13.0--v14.0, SOMA introduces a \textbf{Guarded Cortical Mentor Bridge} (vetting optional local/remote LLM lessons on authentic blindspots via a $3$-layer C11 immune firewall and provisional $S=0.28$ armor, yielding $\mathbf{2{,}200\times\text{--}8{,}300\times}$ faster pure-C11 recall once unplugged) alongside \textbf{De-Scaffolded Thalamic SDR Routing, Leaky Interoceptive Valence, and Online Syntactic Neurogenesis} (\texttt{soma\_induce\_rel\_schema}, parsing newly taught grammatical constructions offline in $8.2\text{--}20.4\ \mu\text{s}$). Across all pathways, SOMA executes in $\mathbf{1.96\text{--}606.1\ \mu\text{s}}$ ($0\%$ GPU) and operates unattended across $86.6\text{ h}$ on macOS ARM64 ($64$ audits) and $70.6\text{ h}$ on Linux x86\_64 cloud microVMs ($297$ cycles, $9$ circadian sleep consolidations) with zero memory leak.
+\end{abstract}
+
+\section{Introduction}
+Since the introduction of the Transformer architecture~\cite{vaswani2017attention}, artificial intelligence has been dominated by dense gradient-based pretraining on megawatt GPU clusters followed by static weight-frozen deployment. When tasked with acting as a lifelong personal companion, frozen models must simulate memory and agency externally via vector databases and operating-system wrappers such as MemGPT~\cite{packer2023memgpt}. This decoupled paradigm suffers from three structural limitations: (i) \emph{zero synaptic plasticity} during live conversation, (ii) \emph{unbounded append-only bloat} without biological forgetting, and (iii) \emph{dense compute overhead}, requiring billions of multiply-accumulate operations even for simple autobiographical recall.
+
+Biological nervous systems compute on fundamentally different physical principles~\cite{maass1997networks,hawkins2016neurons}. Cortical activity is event-sparse; learning occurs online during inference via local three-factor eligibility traces; transient daily trivia decays and undergoes physical synaptic pruning, whereas salient experiences acquire metaplastic armor~\cite{fusi2005cascade} consolidated during sleep sharp-wave ripples~\cite{buzsaki2015hippocampal}. Furthermore, biological cognition arbitrates between fast automatic reflexes (System 1) and recurrent multi-region thalamocortical deliberation (System 2)~\cite{kahneman2011thinking}, continuously checking new causal claims against existing world models and endogenous circadian state.
+
+In this work, we demonstrate that a lifelong personal cognitive organism can be built \emph{entirely from scratch in pure C11 on a single commodity CPU core}, using \textbf{0\% external LLM APIs, 0\% pretrained Transformer weights, and 0\% backpropagation}. Our contributions are fivefold:
+\begin{enumerate}
+  \item \textbf{Pure-C 3-Layer + Hippocampal Organism with Physical \texttt{free()} Forgetting}: SOMA v6.0 ($119\text{ KB}$ native library, $32.49\text{--}32.78\text{ MB}$ RAM) integrates $1.05\text{M}$ sparse minicolumn neurons, metaplasticity-armored exponential decay, and C heap apoptosis, resolving the stability-plasticity dilemma~\cite{kirkpatrick2017overcoming} without gradient replay.
+  \item \textbf{Idempotent Dual-Manifold $64$-Bit Cortical SimHash SDRs}: Separating pristine \texttt{L3} embeddings from an idempotent plastic SDR manifold (\texttt{sdr\_word\_vecs}) projected via lateral-inhibition mean centering onto $16$-tap block-orthogonal Rademacher hyperplanes yields $0.9999\text{ bits/bit}$ binary SDRs, enabling hardware-\texttt{POPCNT} $3$-hop causal chaining across zero-overlap surface synonyms.
+  \item \textbf{Active World-Model Dissonance, Ontological Quarantine, \& Dopaminergic RPE}: SOMA detects $1\text{--}4$-hop branching causal polarity contradictions via exhaustive BFS, quarantines cross-domain absurdities at low armor ($S_0 \approx 0.08$), and physically prunes falsified causal edges under negative outcome RPE.
+  \item \textbf{Dual-Process System-1/System-2 Loop, Chrono-Gating, \& Broca Synthesis}: Adaptive routing keeps fast reflexes at $12.3\text{--}90.6\ \mu\text{s}$ while $6$-tick System-2 deliberation integrates circadian physiology ($0\text{--}23\text{h}$) and assembles novel multi-clause advisories across $5$ cortical streams in $281.5\ \mu\text{s}$.
+  \item \textbf{Zero-Scaffold $k$-Ary NMDA, Cerebellar Macro-Skills, Bisociation, \& Theory of Mind}: \texttt{SOMA-Genesis} ($5{,}320$ zero-scaffold LOC) unifies Occam-gated $k$-ary NMDA coincidence, STRIPS-regressed cerebellar procedural macro-skills~\cite{sutton1999between} ($1.96\ \mu\text{s}$ reflex, $8$-step composite planning in $528.6\ \mu\text{s}$), Koestler cross-subgraph structural bisociation~\cite{koestler1964act} ($403.0\ \mu\text{s}$), Bayesian abduction ($12.5\ \mu\text{s}$), pure-C11 first-order false-belief Theory of Mind~\cite{baroncohen1985autistic} ($4.21\ \mu\text{s}$), and $11.8\text{ ms}$ per-person forking ($0.0\%$ cross-leakage), verified across $64$ macOS ARM64 audits ($86.6\text{h}$) and $297$ Linux x86\_64 cloud cycles ($70.6\text{h}$).
+\end{enumerate}
+
+\section{Related Work}
+\textbf{Continual Learning and Non-Gradient Plasticity.} Mitigating catastrophic forgetting in gradient networks typically requires Fisher regularization (EWC~\cite{kirkpatrick2017overcoming}) or replay buffers, while local objectives such as Forward-Forward~\cite{hinton2022forward} still rely on dense matrix multiplications. SOMA instead implements cascade metaplasticity~\cite{fusi2005cascade}, coupling each sparse synapse's armor $S_{uv} \in [0,1]$ directly to its physical heap survival time constant.
+
+\textbf{Sparse Distributed Representations and Vector Symbolic Semantics.} Hierarchical Temporal Memory (HTM)~\cite{hawkins2016neurons} models minicolumn sequence memory primarily for streaming anomaly detection rather than open-domain dialogue or causal world modeling. Random Indexing (RI)~\cite{kanerva2000random}, Reflective Random Indexing (RRI)~\cite{cohen2010reflective}, and locality-sensitive SimHash projections~\cite{charikar2002similarity} construct zero-backprop semantic spaces. SOMA unifies these paradigms: \texttt{L1/L2} learn episodes, syntax schemas, and causal graphs online, while idempotent $64$-bit Rademacher SimHash SDRs bridge continuous $128$-D RRI manifolds and discrete multi-hop causal deduction.
+
+\section{SOMA v14.0 Dual-Hemisphere Architecture}
+
+\subsection{Layer 1: Sparse Minicolumns, Eligibility Traces, and Heap Apoptosis}
+Layer 1 comprises $M = 16{,}384$ sensory columns with $K = 64$ context cells per column ($N = 1{,}048{,}576$ neurons). Each neuron holds a dynamically allocated sparse outgoing synapse array \texttt{SomaSynapse*} ($0\text{ bytes}$ until recruited). Observing column $c_t$, dendritic predictive potential for cell $v$ accumulates purely over active presynaptic neurons $\mathcal{A}_{t-1}$:
+\begin{equation}
+  P_v(t) = \sum_{u \in \mathcal{A}_{t-1}} W_{uv} \cdot \mathbb{I}[(u \to v) \in \mathcal{E}],
+\end{equation}
+maintaining $>99.95\%$ instant firing sparsity. Multi-timescale eligibility traces ($e_u^{\text{fast}}, e_u^{\text{med}}, e_u^{\text{slow}}$) are gated by neuromodulatory dopamine $D_t \in [0.5, 2.5]$:
+\begin{align}
+  \Delta W_{uv} &= \eta_{+} D_t \, e_u(t) \bigl(W_{\max} - W_{uv}\bigr), \\
+  \Delta S_{uv} &= \eta_{S} D_t \, \mathbb{I}[\text{pred}] \bigl(1 - S_{uv}\bigr).
+\end{align}
+During circadian metabolic decay over duration $\Delta t$ (hours), synapses decay by an armor-stretched lifetime:
+\begin{align}
+  \tau_{uv}(S_{uv}) &= \tau_0 \exp(\beta S_{uv}), \\
+  W_{uv}(t+\Delta t) &= W_{uv}(t)\exp\!\left(-\frac{\Delta t}{\tau_{uv}(S_{uv})}\right).
+\end{align}
+Synapses falling below $\theta_{\text{prune}}$ are removed in $O(1)$ swap-pop time; neurons reaching zero degree release their heap buffer via \texttt{free()}.
+
+\subsection{Layer 2 \& 64-Bit Cortical SimHash SDRs}
+Layer 2 induces three structural abstractions from armored \texttt{L1} episodes without labels: (i) \textbf{\texttt{L2A} Concept Clusters} ($\mathcal{C}_k$, gated on $D_t \ge 1.15$) from shared contextual frames ($A X B$ vs.\ $A Y B$); (ii) \textbf{\texttt{L2B} Variable-Binding Schemas} from echo frames $A \, \Phi \, B \, \Phi \, C$; and (iii) \textbf{\texttt{L2C} Habituation-Weighted Resonance} using column specificity $g(c) = \log\bigl(1 + |\mathcal{E}_{\text{ep}}| / (1 + \text{df}_{\text{L2}}(c))\bigr)$.
+
+To break brittle exact-token matching without accumulating in-place vector drift across repeated sleep cycles, SOMA v6.0 separates pristine \texttt{L3} embeddings $\mathbf{v}_c^{\text{L3}} \in \mathbb{R}^{128}$ from an idempotent plastic manifold $\mathbf{v}_c^{\text{SDR}} \in \mathbb{R}^{128}$ bounded to active vocabulary $[4, c_{\max}]$. On every rebuild, $\mathbf{v}_c^{\text{SDR}}$ is initialized via \texttt{memcpy} from $\mathbf{v}_c^{\text{L3}}$, folded with armored \texttt{L1/L2} episodes ($S_e \ge 0.18$) and \texttt{L2A} concept signatures, $L_2$-normalized, and centered via cortical lateral inhibition $\tilde{\mathbf{v}}_c = \mathbf{v}_c^{\text{SDR}} - \bar{\mathbf{v}}$ to remove anisotropic hubness. Each $\tilde{\mathbf{v}}_c$ is projected onto $64$ block-orthogonal $16$-tap Rademacher hyperplanes ($\mathcal{T}_b$, hitting all $16$ eight-dimensional blocks of $\mathbb{R}^{128}$ uniformly):
+\begin{equation}
+  \text{SDR}_{c}^{(b)} = \mathbb{I}\!\left[\sum_{(d, \sigma) \in \mathcal{T}_b} \sigma \, \tilde{v}_{c,d} \ge 0\right], \quad b \in \{0,\dots,63\},
+\end{equation}
+where $\sigma \in \{-1, +1\}$. Across the schooled cortex, \texttt{col\_sdr} attains an empirical per-bit Shannon entropy of $\mathbf{H = 0.9999\text{ bits/bit}}$. Token resonance combines a single-cycle hardware \texttt{POPCNT} Hamming gate ($\ge 35/64$ matching bits) with exact $128$-D inner-product verification, bridging zero-character-overlap synonyms (e.g., \emph{``headache/dizziness''} colloquial variants at $0.946$ similarity) across $3$-hop causal chains ($m_q \stackrel{\mathcal{C}_k / \text{SDR}}{\sim} m_b \Longrightarrow E_1 \Longrightarrow \dots \Longrightarrow E_H$).
+
+\subsection{Active World-Model Dissonance, Quarantine, \& Dopaminergic RPE}
+Rather than passively accepting arbitrary user assertions, SOMA v6.0 guards causal world-model integrity via three mechanisms:
+\begin{enumerate}
+  \item \textbf{Exhaustive $4$-Hop BFS Cognitive Dissonance}: Before engraving a causal claim $X \Longrightarrow Y$ with predicate-over-noun polarity $p(Y) \in \{-1, 0, +1\}$, \texttt{soma\_check\_causal\_dissonance} checks all direct $1$-hop edges and runs an exhaustive $4$-hop reachability BFS across all armored branches ($S_e \ge 0.35$). If any reachable terminal effect $E_k$ shares semantic/SDR topic overlap ($\ge 0.30$) with opposite polarity $p(E_k)\cdot p(Y) < 0$, SOMA rejects overwrite and cites the conflicting multi-hop pathway.
+  \item \textbf{\texttt{L2A} Cluster-Centroid Ontological Quarantine}: Cross-domain plausibility is evaluated by pooling centered RRI vectors of $X$ against the entire \texttt{L2A} concept cluster $\mathcal{C}(Y)$ containing $Y$. Claims below the ontological coherence threshold (e.g., \emph{``drinking ice water causes room-temperature superconductivity''}, coherence $-0.21$) are quarantined with minimal armor ($S_0 \approx 0.08$) and excluded from causal inference ($S < 0.25$).
+  \item \textbf{Action-Outcome Dopaminergic RPE}: Real-world outcome feedback triggers $\delta_{\text{RPE}} \in [-1.0, +0.9]$ along the active causal trace \texttt{last\_causal\_path}:
+  \begin{equation}
+    \Delta W_e = \alpha_W \delta_{\text{RPE}}, \qquad \Delta S_e = \alpha_S \delta_{\text{RPE}}.
+  \end{equation}
+  Positive confirmation hardens causal armor, whereas empirical falsification ($\delta_{\text{RPE}} = -1.0$) drives immediate synaptic apoptosis (\texttt{active} $= 0$).
+\end{enumerate}
+
+\subsection{Dual-Process System-2 Loop, Chrono-Gating, Broca Composer, \& WAND L3}
+\textbf{Adaptive System-1 / System-2 Routing \& Chrono-Gating.} SOMA routes routine episodic, schema, and safety-guard turns through a $2$-tick System-1 fast path, while causal, advisory, or open-ended queries invoke a $6$-tick recurrent thalamocortical loop (\texttt{soma\_system2\_deliberate}) conditioned on endogenous local hour $h \in \{0,\dots,23\}$ ($4$ physiological phases: deep-night melatonin, morning cortisol peak, afternoon adenosine dip, evening wind-down). Consequently, an identical caffeinated-tea query receives metabolic approval at $10\text{:}00$ but $3$-hop adenosine/sleep-consolidation blocking at $02\text{:}00$.
+
+\textbf{Broca Multi-Region Dynamic Discourse Composer.} For compound open-ended dilemmas, SOMA dynamically synthesizes novel multi-clause utterances by binding live outputs from up to $5$ cortical workspaces (circadian phase, prefrontal cognitive-fatigue detector, dual multi-hop causal projections, and allergy-safe hippocampal comfort preferences) without static canned templates.
+
+\textbf{Regex-Free Somatic Perception \& Zero-Syscall WAND \texttt{L3}.} Hippocampal perception extracts somatic hazards across both Topic-Comment and SVO clause structures without requiring the literal word \emph{``allergy''}, suppressing negated, third-person, and hypothetical clauses while enforcing non-overridable \texttt{L2A}-sibling medical safety even when the owner explicitly requests voluntary taboo override. In Layer 3 ($60{,}620$ pairs, $524{,}288$ collision-free packed-bigram slots), replacing per-query heap allocations with persistent sparse candidate accumulators cleared in $O(|\mathcal{T}_{\text{cand}}|)$ time and WAND/MaxScore upper-bound branch-and-bound pruning~\cite{broder2003efficient} eliminates OS page-fault overhead while preserving exact top-1 RRI+PMI retrieval. Host \texttt{IOHIDSystem} inhibition ($V_e \ge \theta_{\text{spike}} + I_{\text{inh}}$) and nocturnal encyclopedic/REM curiosity operate identically to biological flow-state etiquette.
+
+\subsection{Right Hemisphere (\texttt{SOMA-Genesis}), Higher-Order $k$-Ary NMDA, Planning, \& Abduction}
+\textbf{Zero-Scaffold Predictive Coding.} \texttt{SOMA-Genesis} (\texttt{src/soma\_genesis.c}, $4{,}660$ audited C11/FFI lines with $0$ hardcoded natural-language characters and $0$ regular expressions) ingests raw unsegmented codepoint streams. Contiguous n-grams satisfying Harris dual-boundary branching variety and internal pointwise mutual information troughs ($\text{PMI}_{\min} \ge \theta_{\text{coh}}$) undergo neurogenesis into Layer-2 Macro-Columns, reducing variational free energy from $4.71 \to 2.06\text{ bits/char}$ across Chinese and unsegmented Japanese Kanji/Kana while partitioning grounded entities into proto-POS equivalence roles $\mathcal{R}_r$ and ungrounded functional operators.
+
+\textbf{Occam-Gated $k$-Ary ($2 \le k \le 4$) Dendritic NMDA Coincidence.} Collective prediction over active conditioning set $\mathcal{X}_t$ unifies unary weights $W_{u \to y} \in [-1, 1]$ and higher-order configural \textbf{Dendritic NMDA Coincidence Clauses} $W_{C \to y}^{\text{NMDA}} \in [0, 1]$ over canonical sorted subsets $C \subseteq \mathcal{X}_t$ ($2 \le |C| \le 4$):
+\begin{equation}
+  \hat{y}_t = \mathrm{clip}_{[0, 1.2]}\!\left(\sum_{u \in \mathcal{X}_t} W_{u \to y} + \sum_{\substack{C \subseteq \mathcal{X}_t \\ 2 \le |C| \le 4}} W_{C \to y}^{\text{NMDA}}\right).
+\end{equation}
+Rao-Ballard prediction error $\varepsilon_y = y - \hat{y}_t$~\cite{rao1999predictive,rescorla1972theory} explains away lower-order bystanders ($99.7\%$ Kamin blocking, including higher-order bystander suppression when an existing $(k{-}1)$-ary clause already accounts for $y$). By tracking an FNV-1a subset exposure counter $N_{\text{obs}}(S)$, SOMA enforces an \textbf{Occam Subset Gate}: a $k$-ary NMDA interneuron $C$ recruits only when \emph{every} $(k{-}1)$-subset $S \subset C$ has been empirically observed ($N_{\text{obs}}(S) \ge 2$) without explaining $y$. For clinical triads (e.g., dehydration $\wedge$ potassium-sparing diuretic $\wedge$ high-K fruit $\Longrightarrow$ hyperkalemia $\Longrightarrow$ arrhythmia crisis), all solos and all three pairs remain at $0.0$ false-alarm weight (vs.\ $0.925$ Hebbian), while $3$-ary coincidence achieves $W_{3\text{-ary}}=0.988$, zero-shot role-sibling transfer ($0.751$ on unseen orange juice/avocado), and reversible working-memory snapshot rollback on hypothetical queries.
+
+\textbf{Multi-Step Precondition Beam Planning, Cerebellar Macro-Skills, \& Bayesian Abduction.} Real-world recovery requires multi-step tool chains whose intermediate states carry zero immediate reward. \texttt{soma\_genesis\_plan\_chain} computes backward subgoal potential $V_{\text{sub}}(s)$ across unary and $k$-ary NMDA graphs without reward shaping ($606.1\ \mu\text{s}$ deliberative $4$-step search). In v12.0, \texttt{soma\_genesis\_compile\_skill} crystallizes solved trajectories $\pi = (a_1,\dots,a_m) \Rightarrow g$ into reusable \textbf{Cerebellar Procedural Macro-Skills}~\cite{sutton1999between} via STRIPS precondition regression, retaining only external NMDA literals $\text{Pre}(\pi) = \{r \in \text{Req}(a_t) \mid r \notin \text{Prod}(a_{1..t-1})\}$. Re-invoking $g$ fires an $O(1)$ cerebellar reflex in $\mathbf{1.96\ \mu\text{s}}$ ($\mathbf{370.5\times}$ Power-Law speedup), while checking partial progress in $\mathcal{S}_0$ preserves dynamic $2$-step shortcuts ($28.9\ \mu\text{s}$). During beam search, macro-skills act as $1$-jump hierarchical options, solving $8$-primitive-step composite missions (4-step rehydration $+$ 3-step thermal maintenance $+$ self-test $\Rightarrow$ field deployment) within a $5$-jump horizon ($528.6\ \mu\text{s}$ ARM64 / $218.7\ \mu\text{s}$ x86\_64) where flat primitive search provably fails. Conversely, \texttt{soma\_genesis\_abduce} performs $2$-hop backward Bayesian diagnosis $P(h \mid E, \mathcal{K})$ in $12.5\ \mu\text{s}$.
+
+\textbf{Koestler Structural Bisociation \& Non-Hallucinating Dream Invention (v11.0).} Beyond deductive chaining, \texttt{soma\_bisociate\_domains} and \texttt{soma\_genesis\_dream\_invent} discover structural analogies across disconnected causal subgraphs~\cite{koestler1964act}: scanning unshielded $2$-hop hazard cascades $x \to m_1 \to h_1^-$ against inhibitory motifs $s_2 \dashv m_2$ weighted by distributional axis alignment $\cos(\mathbf{p}_{m_1}, \mathbf{p}_{m_2})$, SOMA grafts tentative inhibitory dream synapses ($W=-0.58$, count$=1$; left-cortex $S_{\text{dream}}=0.18 < 0.25$ deduction gate) in $403.0\ \mu\text{s}$, assembling novel out-of-corpus countermeasures without polluting factual recall until promoted by positive RPE ($S: 0.18 \to 0.38$) or physically pruned under empirical falsification ($W \to 0.0$).
+
+\textbf{Pure-C11 Theory of Mind \& $\text{Self}\cap\text{Peer}$ Social Arbitration (v12.0).} \texttt{SomaBrain} maintains physically isolated social peer slots (\texttt{SomaPeerMind}) and epistemic object trackers (\texttt{SomaTomObject}). On transfer $(a, o, \ell)$, \texttt{soma\_tom\_observe\_transfer} updates physical reality $\ell_{\text{real}}(o) \leftarrow \ell$ while gating peer belief updates $\ell_p(o) \leftarrow \ell$ strictly on perceptual presence $\text{present}(p)=1$~\cite{baroncohen1985autistic}, separating an absent peer's false belief from an in-room witness's updated true belief in $\mathbf{4.21\ \mu\text{s}}$. Third-person peer allergies and taboos remain $100\%$ isolated from owner hippocampal autofacts ($0.0\%$ self-contamination) while \texttt{soma\_tom\_check\_peer\_conflict} generalizes across \texttt{L2A} concept siblings to enforce $\text{Self}\cap\text{Peer}$ joint meal/activity safety in $77.9\ \mu\text{s}$.
+
+\textbf{Corpus-Callosum Symbiosis \& Two-Stage Forking.} Stage~1 pretrains an owner-neutral Base Cognition Embryo ($0$ personal autofacts, $2$ universal macro-skills) in $585.8\text{ ms}$ on CPU; Stage~2 forks isolated per-person brains in $11.8\text{ ms}$ ($0.0\%$ cross-leakage).
+
+\subsection{Guarded Mentor Internalization, Thalamic SDR Routing, \& Syntactic Neurogenesis (v13.0--v14.0)}
+\textbf{Humble Learner, Sovereign Cortex.} Unlike RAG or agent wrappers that remain permanently dependent on an external LLM and gullible to hallucinations, SOMA executes $100\%$ autonomously in pure C11 first. Only when encountering an authentic curiosity blindspot or high predictive-coding surprise ($\bar{s} \ge 0.72$) with an optional Mentor enabled (default: local \texttt{qwen2.5:1.5b}) does SOMA consult the Mentor and pass its structured output through a \textbf{Three-Layer C11 Cortical Immune Firewall}: (i) \emph{Gate~A} vetoes clauses violating owner hippocampal allergens (including \texttt{L2A} siblings) or sworn principles; (ii) \emph{Gate~B} runs $4$-hop BFS world-model dissonance, rejecting causal hallucinations ($0$ corrupt edges written); and (iii) \emph{Gate~C} engraves consistent causal edges at provisional thin armor ($S_{\text{mentor}}=0.28 \in [0.25, 0.35)$, immediately usable for deduction yet physically pruned in $1.33\ \mu\text{s}$ by a single negative owner RPE), assimilates \texttt{L2A} taxonomic members (\texttt{soma\_bind\_concept\_member}), and performs $O(|q|+|a|)$ incremental online \texttt{L3} RRI/SDR distillation (\texttt{soma\_l3\_ingest\_pair\_online}, $\sim 30\ \mu\text{s}$). Once unplugged (\texttt{enabled=False}), SOMA answers paraphrased queries, $2$-hop causal chains, and zero-shot allergy transfers autonomously in $55\text{--}415\ \mu\text{s}$ ($2{,}200\times\text{--}8{,}300\times$ faster than LLM inference).
+
+\textbf{De-Scaffolded Thalamic Routing, Leaky Valence, \& Online Grammar Growth.} SOMA v14.0 replaces static polarity word lists and regex slot extractors with three native C11 mechanisms: (1) a \textbf{Leaky-Integrator Interoceptive Valence Field} $V_t = 0.60\,V_{t-1} + 0.68\,v(c_t)$ projected from Right-Hemisphere \texttt{GenesisCortex} and diffused across the $128$-D/$64$-bit SDR manifold, naturally allowing terminal recovery/damage predicates to override subject nouns; (2) a \textbf{Thalamic SDR Attractor Router} (\texttt{soma\_thalamic\_route}) supporting compositional negator inversion ($\text{NEGATOR} \circ \text{RPE\_POS} \Longrightarrow \text{RPE\_NEG}$ in $14.6\ \mu\text{s}$); and (3) \textbf{Learnable Construction-Grammar Slot Schemas} (\texttt{SomaRelSchema} / \texttt{soma\_induce\_rel\_schema}) that automatically induce forward and inverted (\texttt{swapped\_slots}=1) slot frames from a single Mentor example, parsing unseen entities in newly learned grammatical constructions offline in $8.2\text{--}20.4\ \mu\text{s}$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig1_continual_homeostasis.pdf}
+  \caption{\textbf{60-Day ($1{,}440$-Hour) Continual Learning and Synaptic Homeostasis.} \textbf{(a)} Under $600$ injected throwaway daily noise utterances across $60$ circadian cycles, SOMA's metaplasticity armor and physical \texttt{free()} apoptosis converge to a steady-state equilibrium of $13{,}015$ synapses, whereas an unpruned accumulator bloats linearly to $42{,}058$ synapses ($3.23\times$). \textbf{(b)} Core knowledge and persona retention remain at $100.0\%$ across all $60$ days while $>48\text{h}$ throwaway trivia is physically freed at $100.0\%$ and \texttt{L2A} concept clusters exhibit zero drift ($8$ active clusters).}
+  \label{fig:continual60d}
+\end{figure*}
+
+\section{Empirical Evaluation}
+
+\subsection{CPU Throughput \& Sub-Millisecond System-1/System-2 Latency}
+All benchmarks were executed on a single Apple ARM64 CPU core (macOS, \texttt{clang -O3 -mcpu=native}, $0$ GPU threads). Ingesting all $60{,}620$ mother-tongue dialogue pairs ($1{,}596{,}088$ characters) requires $\mathbf{432.5\text{ ms}}$ ($\mathbf{3.69 \times 10^6\text{ chars/s}}$, peaking at $4.03 \times 10^6\text{ chars/s}$), followed by $\mathbf{171.3\text{ ms}}$ for \texttt{L3} stop-posting pruning ($243{,}847$ postings freed), $128$-D RRI consolidation, and $64$-bit SimHash SDR projection, occupying $\mathbf{32.77\text{ MB}}$ total RAM.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig3_pathway_latencies.pdf}
+  \caption{\textbf{Single-Core CPU Inference Latency Across All $24$ SOMA v12.0 Dual-Hemisphere Pathways ($p_{50}$ and $p_{95}$, log scale).} Compiled Cerebellar Skill Reflex ($1.96\ \mu\text{s}$), Theory-of-Mind False-Belief ($4.21\ \mu\text{s}$), Bayesian Abduction ($12.5\ \mu\text{s}$), Topological Bisociation ($403.0\ \mu\text{s}$), and $8$-Step Hierarchical Macro-Skill Planning ($528.6\ \mu\text{s}$) all execute below $1\text{ ms}$.}
+  \label{fig:latency}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Single-core ARM64 CPU latency across all $24$ SOMA v12.0 System-1 (\texttt{S1}), System-2 (\texttt{S2}), \texttt{ToM}, and \texttt{Genesis} pathways.}
+  \label{tab:latency}
+  \footnotesize
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Cortical / Hippocampal / Social Pathway} & $\mathbf{p_{50}\ (\mu s)}$ & $\mathbf{p_{95}\ (\mu s)}$ \\
+    \midrule
+    \textbf{\texttt{Genesis}: $O(1)$ Cerebellar Skill Reflex (v12.0)} & $\mathbf{1.96}$ & $\mathbf{3.4}$ \\
+    \textbf{\texttt{ToM}: Sally-Anne False-Belief Separation (v12.0)} & $\mathbf{4.21}$ & $\mathbf{6.8}$ \\
+    \texttt{S1}: \texttt{L2A} Concept-Sibling Taboo Guard & $12.3$ & $15.5$ \\
+    \textbf{\texttt{Genesis}: Bayesian Abduction (v10.0)} & $\mathbf{12.5}$ & $\mathbf{18.2}$ \\
+    \texttt{S1}: Hippocampal $3$-Fact Compound Recall & $28.1$ & $38.5$ \\
+    \texttt{S1}: \texttt{L2A} Zero-Shot Concept Analogy & $37.5$ & $41.3$ \\
+    \texttt{S1}: \texttt{L1} Sparse Minicolumn Episodic & $47.8$ & $133.0$ \\
+    \texttt{S1}: \texttt{L2A} $\times$ Allergy Safety Hard Guard & $55.4$ & $77.9$ \\
+    \texttt{S1}: Honest Boundary \& Curiosity Seed Gate & $71.6$ & $196.9$ \\
+    \textbf{\texttt{ToM}: $\text{Self}\cap\text{Peer}$ Joint Social Guard (v12.0)} & $\mathbf{77.9}$ & $\mathbf{118.4}$ \\
+    \texttt{S1}: \texttt{L2B} Prefrontal Schema Binding & $88.9$ & $101.5$ \\
+    \texttt{S1}: \texttt{L2C} Habituation Sparse Resonance & $90.6$ & $215.4$ \\
+    \midrule
+    \textbf{\texttt{Genesis}: Zero-Scaffold $k$-NMDA Plan} & $\mathbf{116.5}$ & $\mathbf{169.5}$ \\
+    \textbf{\texttt{S2}: Circadian Chrono-Gate} & $\mathbf{167.8}$ & $\mathbf{540.3}$ \\
+    \textbf{\texttt{S2}: $64$-Bit SDR Synonym $3$-Hop Chain} & $\mathbf{175.4}$ & $\mathbf{362.5}$ \\
+    \texttt{S2}: \texttt{L2A} $\times$ $3$-Hop Analogical Causal Chain & $242.3$ & $574.8$ \\
+    \textbf{\texttt{S2}: $4$-Hop BFS World-Model Dissonance} & $\mathbf{251.9}$ & $\mathbf{648.2}$ \\
+    \textbf{\texttt{S2}: Corpus-Callosum $k$-NMDA Guard} & $\mathbf{281.4}$ & $\mathbf{342.0}$ \\
+    \textbf{\texttt{S2}: $5$-Stream Broca Dynamic Composer} & $\mathbf{281.5}$ & $\mathbf{480.5}$ \\
+    \texttt{S2}: $4$-Way Prefrontal Compositional Synthesis & $297.0$ & $686.5$ \\
+    \textbf{\texttt{S2}: WAND-Pruned \texttt{L3} $60.6\text{k}$ RRI Cortex} & $\mathbf{361.9}$ & $\mathbf{621.5}$ \\
+    \textbf{\texttt{Genesis}: Topological Bisociation Invention (v11.0)} & $\mathbf{403.0}$ & $\mathbf{495.0}$ \\
+    \textbf{\texttt{Genesis}: $8$-Step Hierarchical Macro-Skill (v12.0)} & $\mathbf{528.6}$ & $\mathbf{642.0}$ \\
+    \textbf{\texttt{Genesis}: $4$-Step Deliberative Beam Plan (v10.0)} & $\mathbf{606.1}$ & $\mathbf{745.0}$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Figure~\ref{fig:latency} and Table~\ref{tab:latency} confirm that every pathway completes in sub-millisecond time: System-1 pathways span $12.3\text{--}90.6\ \mu\text{s}$, $5$-stream Broca discourse composition requires $281.5\ \mu\text{s}$, and WAND-pruned zero-syscall \texttt{L3} retrieval drops $p_{50}$ from $626.8 \to \mathbf{361.9\ \mu\text{s}}$ ($p_{95}$ from $1{,}308.7 \to \mathbf{621.5\ \mu\text{s}}$, eliminating millisecond tail spikes).
+
+\subsection{60-Day Homeostasis, v6.0 Ablations, \& Adversarial Torture Suite}
+In the $60$-day continual benchmark (Figure~\ref{fig:continual60d}), SOMA converges to $13{,}015$ synapses ($100.0\%$ core retention, $100.0\%$ $>48\text{h}$ noise clearance) versus $42{,}058$ synapses in the unpruned accumulator ($3.23\times$ bloat). Table~\ref{tab:ablation} reports controlled evaluations across all $11$ v6.0 capabilities, alongside a $7$-round ($97$-step) live browser adversarial torture campaign testing negated/third-person/hypothetical somatic traps, compound same-breath ingestion+advisory queries, $3$-hop branching BFS contradictions, and voluntary taboo override versus medical allergen protection ($100\%$ pass rate).
+
+\begin{table}[t]
+  \centering
+  \caption{Controlled capability, zero-scaffold emergence, $k$-ary NMDA, bisociation, macro-skill, Theory-of-Mind, Guarded Mentor Internalization, and Syntactic Neurogenesis benchmarks on SOMA v14.0.}
+  \label{tab:ablation}
+  \footnotesize
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Evaluated SOMA v14.0 Capability / Metric} & \textbf{Result} \\
+    \midrule
+    Zero-Scaffold Purity ($11{,}741$ C11 LOC Non-Comment CJK / Regex) & $0\ / \ 0$ (Pure) \\
+    Kamin Blocking ($1$-ary \& Higher-Order $3$-ary Bystander) & $99.7\%$ / $\mathbf{0.000}$ \\
+    $3$-ary Triad NMDA ($W_{\text{NMDA}}$ vs.\ Solo/Pair False Alarm) & $0.988$ vs.\ $\mathbf{0.000}$ \\
+    Cerebellar Skill Reflex Speedup ($726.2 \to 1.96\ \mu\text{s}$) & $\mathbf{370.5\times}$ ($O(1)$) \\
+    $8$-Step Hierarchical Plan vs.\ Flat Depth-$5$ (ARM64 / x86\_64) & $\mathbf{100\%}$ vs.\ $0\%$ ($529/219\ \mu\text{s}$) \\
+    Topological Bisociation \& Dream Quarantine Leak ($S{=}0.18$) & $403.0\ \mu\text{s}$ / $\mathbf{0.0\%}$ \\
+    Sally-Anne False-Belief \& $\text{Self}\cap\text{Peer}$ Joint Guard & $\mathbf{100.0\%}$ ($4.2 / 77.9\ \mu\text{s}$) \\
+    Mentor-OFF Pure-C11 Paraphrase Speedup vs.\ Live \texttt{1.5B} LLM & $\mathbf{2{,}206\times\text{--}8{,}358\times}$ ($63\text{--}415\ \mu\text{s}$) \\
+    3-Layer Immune Hallucination Veto \& Corrupt Causal Leak & $\mathbf{100.0\%}$ / $\mathbf{0.0\%}$ \\
+    Compositional $\text{NEGATOR}\circ\text{RPE\_POS}$ \& $-1.0$ RPE Apoptosis & $\mathbf{100.0\%}$ ($14.6 / 1.33\ \mu\text{s}$) \\
+    Mentor-OFF Newly Induced Alien Syntax Parsing (\texttt{SomaRelSchema}) & $\mathbf{100.0\%}$ ($8.2\text{--}20.4\ \mu\text{s}$) \\
+    Stage-1 $\to$ Stage-2 Per-Person Fork Latency \& Cross-Leak & $11.8\text{ ms}$ / $\mathbf{0.0\%}$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Dual-Platform Real Wall-Clock Longitudinal Telemetry}
+Figure~\ref{fig:wallclock} tracks unattended wall-clock operation across both a live macOS ARM64 daemon ($\mathbf{86.6\text{ hours}}$, $64$ automated audits) and a $2$-vCPU Linux 6.1 x86\_64 Firecracker cloud microVM ($\mathbf{70.6\text{ hours}}$, $297$ continuous $15$-minute multi-phase cognitive cycles across $9$ nocturnal sleep evolutions plus $367$ watchdog audits). On macOS ARM64, SOMA autonomously executed Night-2 circadian sleep \texttt{free()} ($20{,}421 \to 15{,}595$ synapses), absorbed $+48\text{h}$ metabolic apoptosis down to $10{,}074$ core synapses ($32.49\text{ MB}$), and scaled smoothly to the v12.0 hierarchical-skill and Theory-of-Mind cortex at $32.74\text{ MB}$. On Linux x86\_64 (\texttt{gcc -O3}, $259\text{ KB}$ \texttt{libsoma.so}), SOMA maintained a rock-steady $\mathbf{32.63\text{ MB}}$ cortical RAM footprint ($136.6\text{ MB}$ total Python+C process RSS, $0.00\text{ MB/h}$ leak), $100\%$ steady-state scenario and autopilot health, $218.7\ \mu\text{s}$ $8$-step hierarchical macro-skill planning, $367.0\ \mu\text{s}$ topological dream invention, and $83.7\text{--}139.9\ \mu\text{s}$ full conversational Theory-of-Mind arbitration.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig2_wallclock_telemetry.pdf}
+  \caption{\textbf{Unattended Dual-Platform Wall-Clock CPU Telemetry ($86.6\text{h}$ / $64$ macOS ARM64 Audits \& $70.6\text{h}$ / $297$ Linux x86\_64 Cloud Cycles).} Both platforms exhibit bounded synaptic homeostasis and flat $32.5\text{--}32.7\text{ MB}$ cortical RAM ($0.00\text{ MB/h}$ memory leak).}
+  \label{fig:wallclock}
+\end{figure}
+
+\section{Limitations and Future Directions}
+While SOMA v14.0 demonstrates that dual-hemisphere autobiographical symbiosis, zero-scaffold predictive coding, Occam-gated $k$-ary ($2 \le k \le 4$) dendritic NMDA coincidence, STRIPS-regressed cerebellar procedural macro-skills ($8$-step hierarchical planning), Koestler cross-subgraph structural bisociation, first-order Theory-of-Mind false-belief separation, guarded three-layer immune mentor internalization ($2{,}200\times\text{--}8{,}300\times$ offline speedup), de-scaffolded thalamic SDR routing with online syntactic neurogenesis, two-stage multi-person developmental forking, and physical \texttt{free()} forgetting can operate in a $225\text{ KB}$ pure-C11 CPU kernel without backpropagation (nor subjective sentience—remaining $100\%$ deterministic algorithmic inference over sparse arrays and hash tables), clear engineering boundaries remain. Unlike internet-scale LLMs, SOMA is not designed for open-domain code synthesis or long-form essay generation; recursive second-order epistemic nesting ($A$ believes that $B$ believes), RISC-V embedded microcontroller ports, and event-driven sparse multimodal sensory encoders represent concrete next computer-science milestones.
+
+\begin{thebibliography}{19}
+
+\bibitem{vaswani2017attention}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N. Gomez, {\L}.~Kaiser, and I.~Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, 2017.
+
+\bibitem{packer2023memgpt}
+C.~Packer, S.~Wooders, K.~Lin, V.~Fang, S.~G. Patil, I.~Stoica, and J.~E. Gonzalez.
+\newblock {MemGPT}: Towards {LLMs} as operating systems.
+\newblock \emph{arXiv preprint arXiv:2310.08560}, 2023.
+
+\bibitem{maass1997networks}
+W.~Maass.
+\newblock Networks of spiking neurons: The third generation of neural network models.
+\newblock \emph{Neural Networks}, 10(9):1659--1671, 1997.
+
+\bibitem{hawkins2016neurons}
+J.~Hawkins and S.~Ahmad.
+\newblock Why neurons have thousands of synapses, a theory of sequence memory in neocortex.
+\newblock \emph{Frontiers in Neural Circuits}, 10:23, 2016.
+
+\bibitem{fusi2005cascade}
+S.~Fusi, P.~J. Drew, and L.~F. Abbott.
+\newblock Cascade models of synaptically stored memories.
+\newblock \emph{Neuron}, 45(4):599--611, 2005.
+
+\bibitem{buzsaki2015hippocampal}
+G.~Buzs{\'a}ki.
+\newblock Hippocampal sharp wave-ripple: A cognitive biomarker for episodic memory and planning.
+\newblock \emph{Hippocampus}, 25(10):1073--1188, 2015.
+
+\bibitem{kahneman2011thinking}
+D.~Kahneman.
+\newblock \emph{Thinking, Fast and Slow}.
+\newblock Farrar, Straus and Giroux, 2011.
+
+\bibitem{kirkpatrick2017overcoming}
+J.~Kirkpatrick, R.~Pascanu, N.~Rabinowitz, J.~Veness, G.~Desjardins, A.~A. Rusu, K.~Milan, J.~Quan, T.~Ramalho, A.~Grabska-Barwinska, et~al.
+\newblock Overcoming catastrophic forgetting in neural networks.
+\newblock \emph{Proceedings of the National Academy of Sciences (PNAS)}, 114(13):3521--3526, 2017.
+
+\bibitem{hinton2022forward}
+G.~Hinton.
+\newblock The forward-forward algorithm: Some preliminary investigations.
+\newblock \emph{arXiv preprint arXiv:2212.13345}, 2022.
+
+\bibitem{kanerva2000random}
+P.~Kanerva, J.~Kristoferson, and A.~Holst.
+\newblock Random indexing of text samples for latent semantic analysis.
+\newblock In \emph{Proceedings of the 22nd Annual Conference of the Cognitive Science Society (CogSci)}, p.~1036, 2000.
+
+\bibitem{cohen2010reflective}
+T.~Cohen, R.~Schvaneveldt, and D.~Widdows.
+\newblock Reflective random indexing and indirect inference: A scalable method for discovery of implicit connections.
+\newblock \emph{Journal of Biomedical Informatics}, 43(2):240--256, 2010.
+
+\bibitem{charikar2002similarity}
+M.~S. Charikar.
+\newblock Similarity estimation techniques from rounding algorithms.
+\newblock In \emph{Proceedings of the 34th Annual ACM Symposium on Theory of Computing (STOC)}, pp.~380--388, 2002.
+
+\bibitem{broder2003efficient}
+A.~Z. Broder, D.~Carmel, M.~Herscovici, A.~Soffer, and J.~Zien.
+\newblock Efficient query evaluation using a two-level retrieval process.
+\newblock In \emph{Proceedings of the 12th ACM International Conference on Information and Knowledge Management (CIKM)}, pp.~426--434, 2003.
+
+\bibitem{rao1999predictive}
+R.~P.~N. Rao and D.~H. Ballard.
+\newblock Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects.
+\newblock \emph{Nature Neuroscience}, 2(1):79--87, 1999.
+
+\bibitem{friston2017active}
+K.~Friston, T.~FitzGerald, F.~Rigoli, P.~Schwartenbeck, and G.~Pezzulo.
+\newblock Active inference: A process theory.
+\newblock \emph{Neural Computation}, 29(1):1--49, 2017.
+
+\bibitem{rescorla1972theory}
+R.~A. Rescorla and A.~R. Wagner.
+\newblock A theory of {P}avlovian conditioning: Variations in the effectiveness of reinforcement and nonreinforcement.
+\newblock In \emph{Classical Conditioning II: Current Research and Theory}, pp.~64--99, 1972.
+
+\bibitem{koestler1964act}
+A.~Koestler.
+\newblock \emph{The Act of Creation}.
+\newblock Hutchinson, London, 1964.
+
+\bibitem{sutton1999between}
+R.~S. Sutton, D.~Precup, and S.~Singh.
+\newblock Between {MDPs} and semi-{MDPs}: A framework for temporal abstraction in reinforcement learning.
+\newblock \emph{Artificial Intelligence}, 112(1--2):181--211, 1999.
+
+\bibitem{baroncohen1985autistic}
+S.~Baron-Cohen, A.~M. Leslie, and U.~Frith.
+\newblock Does the autistic child have a ``theory of mind''?
+\newblock \emph{Cognition}, 21(1):37--46, 1985.
+
+\end{thebibliography}
+
+\end{document}

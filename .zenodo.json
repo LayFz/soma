@@ -1,0 +1,26 @@
+{
+  "title": "SOMA v14.0: A Sovereign Pure-C11 Non-Gradient Dual-Hemisphere Cognitive Architecture Unifying 64-Bit SimHash SDRs, Higher-Order k-Ary Dendritic NMDA, Cerebellar Macro-Skills, First-Order Theory of Mind, Guarded Mentor Internalization, and Online Syntactic Neurogenesis on Commodity CPUs",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "creators": [
+    {
+      "name": "LayFz",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "SOMA (Sparse Online Morphing Architecture, v14.0) is a 100% sovereign pure-C11 (~225 KB compiled dual-hemisphere binary, 11,741 C11 LOC with 0 hardcoded domain characters), zero-backpropagation cognitive organism running natively on a single commodity CPU core within a 32.5-32.8 MB RAM footprint. It couples a Left Cortical-Hippocampal & Social Theory-of-Mind Hemisphere (1.05M sparse minicolumn neurons, physical free() heap apoptosis, 64-bit SimHash SDRs, 4-hop BFS causal dissonance, Sally-Anne false-belief separation, Thalamic SDR Attractor Routing, Leaky Interoceptive Valence, and Learnable Construction-Grammar Slot Schemas) with a Right Zero-Scaffold Predictive-Coding Hemisphere (SOMA-Genesis: unsupervised PMI lexical/proto-POS emergence, 99.7% Kamin blocking, k-ary dendritic NMDA coincidence, cerebellar procedural macro-skills with 370x speedup, and Koestler topological bisociation), plus a 3-Layer Immune-Guarded Mentor Bridge yielding 2,200x-8,300x faster pure-C11 microsecond recall after unplugging the LLM Mentor.",
+  "keywords": [
+    "Post-Transformer AI",
+    "Non-Gradient Continual Learning",
+    "Predictive Coding",
+    "Sparse Distributed Representations",
+    "Synaptic Metaplasticity",
+    "Theory of Mind",
+    "Syntactic Neurogenesis",
+    "Pure-C11 Cognitive Architecture"
+  ],
+  "doi": "10.5281/zenodo.25174816",
+  "access_right": "open",
+  "license": "cc-by-nc-nd-4.0",
+  "notes": "Technical Report & Whitepaper by LayFz. Source code licensed under the SOMA Non-Commercial Source-Available License (PolyForm Noncommercial 1.0.0). Non-commercial academic research and personal use permitted; commercial use strictly prohibited without explicit written authorization from LayFz."
+}

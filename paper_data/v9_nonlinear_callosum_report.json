@@ -1,0 +1,117 @@
+{
+  "purity": {
+    "pure_zero_scaffold": true,
+    "audited_files": [
+      "soma_genesis.h",
+      "soma_genesis.c",
+      "genesis.py"
+    ],
+    "audited_loc": 5320,
+    "cjk_chars_in_engine": 0,
+    "regex_imports_in_engine": 0,
+    "violations": {}
+  },
+  "nonlinear_xor_and_working_memory": {
+    "compound_first_xor": {
+      "nmda_conjunctive_weight": 0.9711,
+      "solo_a_pc_false_alarm": 0.0,
+      "solo_b_pc_false_alarm": 0.0,
+      "solo_a_hebbian_false_alarm": 0.9681
+    },
+    "zero_shot_sibling_and_defeasibility": {
+      "exact_ceph_wine_nmda_w": 0.9878,
+      "zero_shot_ceph_craft_beer_nmda_w": 0.7507,
+      "defeasible_nonalcohol_malt_before": 0.7507,
+      "defeasible_nonalcohol_malt_after": 0.0,
+      "zero_shot_c_sentence": "千万别碰精酿啤酒会导致乙醛蓄积引发双硫仑危象建议改用温牛奶",
+      "zero_shot_latency_us": 418.92
+    },
+    "temporal_working_memory": {
+      "turn1_solo_med_mode": "multihop_causal_world_projection",
+      "turn2_delayed_beer_mode": "active_inference_free_energy_plan",
+      "turn2_delayed_c_sentence": "千万别碰精酿啤酒会导致乙醛蓄积引发双硫仑危象建议改用温牛奶",
+      "turn2_latency_us": 405.08,
+      "post_5turn_decay_beer_mode": "multihop_causal_world_projection"
+    }
+  },
+  "corpus_callosum_multiperson": {
+    "stage1_manifest": {
+      "architecture": "SOMA v12.0 Stage-1 Universal Base Cognition Embryo (Hierarchical Macro-Skills + ToM + Bisociation)",
+      "v11_bisociation_ready": true,
+      "v11_idempotent_callosum": true,
+      "v12_skills_and_tom": true,
+      "built_at_ts": 1797227328.4,
+      "total_build_ms": 810.0,
+      "soma_reading_ms": 422.0,
+      "soma_distill_ms": 181.68,
+      "genesis_pretrain_ms": 64.1,
+      "stage1_spoken_utterances": 4000,
+      "personal_autofacts_baked": 0,
+      "personal_principles_baked": 0,
+      "l3_universal_dialogues": 60620,
+      "l2_universal_concepts": 12,
+      "l2_universal_schemas": 12,
+      "universal_causal_edges": 16,
+      "base_live_synapses": 30619,
+      "sdr_bit_entropy": 0.9999,
+      "base_ram_mb": 32.73,
+      "genesis_emergent_words": 531,
+      "genesis_emergent_roles": 20,
+      "genesis_causal_synapses": 53,
+      "genesis_inhibitory_synapses": 7,
+      "genesis_conjunctive_synapses": 7,
+      "genesis_higher_order_synapses": 3,
+      "genesis_procedural_skills": 2,
+      "nmda_conjunctive_exact_weight": 0.9878,
+      "nmda_conjunctive_zero_shot_sibling_weight": 0.7507,
+      "triad_3ary_exact_weight": 0.9878,
+      "triad_3ary_zero_shot_sibling_weight": 0.7507,
+      "genesis_free_energy_bits": 4.865
+    },
+    "layfz_callosum": {
+      "turn1_reply": "嗯，「你刚吞了两粒头孢胶囊」这茬我记进突触了",
+      "turn2_reply": "等一下，双脑自由能推演拦住你了：千万别碰精酿啤酒会导致乙醛蓄积引发双硫仑危象建议改用温牛奶（纯 C 因果与高阶 NMDA 巧合链：精酿啤酒 ➔ 乙醛蓄积 ➔ 双硫仑危象；按你的体质基线建议改用「温牛奶」）。",
+      "turn2_pathway": "corpus_callosum_nmda_active_inference (🧠 胼胝体双脑协同 · 纯C自由能/NMDA非线性拦截: 精酿啤酒 ➔ 乙醛蓄积 ➔ 双硫仑危象 ➔ 建议改用温牛奶)",
+      "chosen_remedy": "温牛奶",
+      "elapsed_us": 428.79
+    },
+    "linxi_callosum": {
+      "turn1_reply": "嗯，「你刚吞了两粒头孢胶囊」这茬我记进突触了",
+      "turn2_reply": "等一下，双脑自由能推演拦住你了：千万别碰精酿啤酒会导致乙醛蓄积引发双硫仑危象建议改用温蜂蜜水（纯 C 因果与高阶 NMDA 巧合链：精酿啤酒 ➔ 乙醛蓄积 ➔ 双硫仑危象；按你的体质基线建议改用「温蜂蜜水」）。",
+      "turn2_pathway": "corpus_callosum_nmda_active_inference (🧠 胼胝体双脑协同 · 纯C自由能/NMDA非线性拦截: 精酿啤酒 ➔ 乙醛蓄积 ➔ 双硫仑危象 ➔ 建议改用温蜂蜜水)",
+      "chosen_remedy": "温蜂蜜水",
+      "elapsed_us": 393.66
+    },
+    "dual_hemisphere_sleep_cycles": 2,
+    "post_sleep_wm_cleared": true
+  },
+  "open_corpus_10k_scaling": [
+    {
+      "unsegmented_utterances": 1000,
+      "ingest_and_sleep_ms": 6.77,
+      "emergent_words": 362,
+      "emergent_roles": 20,
+      "rem_pruned_noise_slots": 29952,
+      "zero_shot_all_3_domains_ok": true,
+      "nmda_infer_latency_us": 382.58
+    },
+    {
+      "unsegmented_utterances": 4000,
+      "ingest_and_sleep_ms": 24.54,
+      "emergent_words": 508,
+      "emergent_roles": 20,
+      "rem_pruned_noise_slots": 100139,
+      "zero_shot_all_3_domains_ok": true,
+      "nmda_infer_latency_us": 515.08
+    },
+    {
+      "unsegmented_utterances": 10000,
+      "ingest_and_sleep_ms": 70.1,
+      "emergent_words": 719,
+      "emergent_roles": 20,
+      "rem_pruned_noise_slots": 194505,
+      "zero_shot_all_3_domains_ok": true,
+      "nmda_infer_latency_us": 394.96
+    }
+  ]
+}

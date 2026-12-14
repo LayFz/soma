@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+  <title>SOMA-Symbiosis v14.0 · 纯 C11 去脚手架自主皮层 + 师徒句式生长、丘脑 SDR 路由与连续效价大脑</title>
+  <style>
+    :root {
+      --bg: #080b10;
+      --panel: #10151e;
+      --panel-2: #161d2a;
+      --border: #243044;
+      --text: #e6eef8;
+      --muted: #8a99b0;
+      --cyan: #38bdf8;
+      --teal: #2dd4bf;
+      --purple: #c084fc;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      height: 54px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; flex-wrap: wrap; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+    .pill {
+      font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px;
+      background: rgba(45,212,191,0.12); color: var(--teal); border: 1px solid rgba(45,212,191,0.35);
+    }
+    .pill-purple {
+      background: rgba(192,132,252,0.13); color: var(--purple); border-color: rgba(192,132,252,0.38);
+    }
+    button, select, input {
+      font-family: inherit; font-size: 12.5px; color: var(--text);
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; outline: none;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--cyan); }
+    .btn-cyan { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.45); color: var(--cyan); }
+    .btn-amber { background: rgba(251,191,36,0.14); border-color: rgba(251,191,36,0.45); color: var(--amber); }
+    .btn-rose { background: rgba(251,113,133,0.13); border-color: rgba(251,113,133,0.45); color: var(--rose); }
+
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 460px;
+      overflow: hidden;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .inspector { display: none; }
+      .inspector.open { display: flex; position: fixed; inset: 54px 0 0 0; z-index: 30; }
+    }
+
+    /* Left: Cross-Device Symbiotic Chat */
+    .chat-col {
+      display: flex; flex-direction: column; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.05), transparent 55%);
+    }
+    .quick-bar {
+      padding: 8px 14px; border-bottom: 1px solid var(--border);
+      display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; background: rgba(16,21,30,0.6);
+    }
+    .chip {
+      font-size: 11.5px; padding: 4px 9px; border-radius: 99px; white-space: nowrap;
+      background: var(--panel-2); border: 1px solid var(--border); cursor: pointer; color: var(--muted);
+    }
+    .chip:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    .messages {
+      flex: 1; overflow-y: auto; padding: 16px;
+      display: flex; flex-direction: column; gap: 13px;
+    }
+    .msg { display: flex; flex-direction: column; max-width: 82%; gap: 3px; }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.assistant { align-self: flex-start; align-items: flex-start; }
+    .msg-meta { font-size: 11px; color: var(--muted); }
+    .bubble {
+      padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .msg.user .bubble {
+      background: #1b4456; border: 1px solid rgba(56,189,248,0.32); border-bottom-right-radius: 4px;
+    }
+    .msg.assistant .bubble {
+      background: var(--panel); border: 1px solid var(--border); border-bottom-left-radius: 4px;
+    }
+    .msg.proactive .bubble {
+      background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.48);
+    }
+    .msg.curiosity .bubble {
+      background: rgba(192,132,252,0.14); border: 1px solid rgba(192,132,252,0.55);
+    }
+    .btn-purple {
+      background: rgba(192,132,252,0.15); border-color: rgba(192,132,252,0.5); color: var(--purple);
+    }
+
+    .composer {
+      padding: 11px 14px; background: var(--panel); border-top: 1px solid var(--border);
+      display: flex; gap: 8px; align-items: center;
+    }
+    .composer input { flex: 1; padding: 10px 13px; font-size: 14px; background: var(--bg); }
+
+    /* Right: Pure-C Cortical Anatomy Inspector */
+    .inspector {
+      background: var(--panel); border-left: 1px solid var(--border);
+      overflow-y: auto; padding: 13px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .kpi {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px;
+    }
+    .kpi .k-lbl { font-size: 10px; color: var(--muted); }
+    .kpi .k-val { font-size: 14px; font-weight: 700; color: var(--cyan); margin-top: 2px; }
+
+    .card {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-hd { font-size: 12px; font-weight: 600; color: var(--teal); display: flex; justify-content: space-between; }
+    .item-row {
+      background: rgba(8,11,16,0.6); border: 1px solid var(--border); border-radius: 7px;
+      padding: 6px 9px; font-size: 11.8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .mouth-tag {
+      font-size: 10.5px; padding: 1px 6px; border-radius: 99px;
+      background: rgba(251,191,36,0.2); color: var(--amber);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="/assets/logo.png" alt="SOMA" style="width:28px; height:28px; border-radius:6px; border:1px solid rgba(56,189,248,0.35);" />
+      <div class="dot"></div>
+      <span>SOMA-Symbiosis v14.0</span>
+      <span class="pill">纯 C11 丘脑 SDR 路由 · 连续效价场 · 师徒句式生长</span>
+      <span id="activeStagePill" class="pill pill-purple">Stage 2A · 已认主基线</span>
+      <span id="lanPill" class="pill"></span>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <select id="headerSoulSelect" onchange="switchSoul(this.value)" title="切换对标的独立人类专属大脑"></select>
+      <button class="btn-cyan" onclick="openNewSoulCreator()" title="从 Stage-1 通用基础认知底座分叉一个全新的独立个体">+ 新建独立个体</button>
+      <button id="mobToggle" style="display:none" onclick="document.getElementById('inspector').classList.toggle('open')">脑电解剖</button>
+      <button class="btn-rose" onclick="resetNursery()">🔄 重置当前个体</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left: Human-like Cross-Device Chat -->
+    <section class="chat-col">
+      <div class="quick-bar">
+        <span class="chip" style="border-color:rgba(56,189,248,0.45); color:var(--cyan);" onclick="sendQuick('你还记得我是谁、我的基本情况吗？')">🪪 查认主档案: 我是谁？</span>
+        <span class="chip" style="border-color:rgba(74,222,128,0.55); color:#4ade80;" onclick="sendQuick('为什么剧烈运动出大汗后不能马上猛灌冰水？')">🎓 师徒请教内化: 运动大汗猛灌冰水</span>
+        <span class="chip" style="border-color:rgba(56,189,248,0.55); color:var(--cyan);" onclick="sendQuick('打完球浑身大汗能直接猛喝冰镇水吗？')">⚡ 拔掉导师测纯C泛化: 打完球猛喝冰水</span>
+        <span class="chip" style="border-color:rgba(45,212,191,0.55); color:var(--teal);" onclick="sendQuick('老周把机械臂校准仪放进了A号抽屉，然后老周出门买咖啡去了；趁老周不在我把机械臂校准仪挪到了B号机柜。等老周回来找机械臂校准仪他会先去哪儿找？实际在哪儿？')">🎭 心智理论(ToM): 萨莉-安妮错误信念</span>
+        <span class="chip" style="border-color:rgba(251,191,36,0.45); color:var(--amber);" onclick="sendQuick('下午茶有冰美式、鲜榨芒果汁和温热桂花藕粉，我喝哪个合适？')">⚖️ 同题测分化: 下午茶三选一</span>
+        <span class="chip" style="border-color:rgba(192,132,252,0.45); color:var(--purple);" onclick="sendQuick('现在凌晨两点了还觉得好累又好饿，咋办？')">🌙 同题测分化: 凌晨两点又累又饿</span>
+        <span class="chip" onclick="sendQuick('最近老是失眠睡不着觉怎么办')">💤 开放闲聊: 失眠睡不着</span>
+        <span class="chip" onclick="sendQuick('最近工作压力有点大，感觉挺焦虑的')">💬 开放闲聊: 工作压力焦虑</span>
+        <span class="chip" onclick="sendQuick('我觉得CPU路线没戏')">🦴 挑衅自体傲骨</span>
+        <span class="chip" onclick="sendQuick('去深圳出差要注意什么')">✈️ 跨城举一反三</span>
+      </div>
+
+      <div class="messages" id="chatMessages"></div>
+
+      <form class="composer" onsubmit="onSubmitChat(event)">
+        <select id="deviceSel">
+          <option value="mac_desktop">💻 Mac 桌面</option>
+          <option value="mobile_phone">📱 随身手机</option>
+        </select>
+        <input id="chatInput" placeholder="直接跟这颗纯 C 大脑随口聊、教它「问题 ➔ 回答」或分享近况..." autocomplete="off" />
+        <button type="submit" class="btn-cyan">发送</button>
+      </form>
+    </section>
+
+    <!-- Right: Pure-C Cortical Anatomy & Subconscious Pulse Lab -->
+    <aside class="inspector" id="inspector">
+      <div class="card" style="border-color:rgba(56,189,248,0.52); background:linear-gradient(165deg, rgba(13,25,38,0.96), rgba(10,15,24,0.96));">
+        <div class="card-hd">
+          <span style="color:var(--cyan)">👤 两阶段贾维斯工坊：通用基础认知 ➔ 独立个体专属大脑</span>
+          <button style="font-size:10.5px; padding:2px 7px;" onclick="toggleBaselineEditor()">编辑认主基线</button>
+        </div>
+        <div id="baseCognitionBar" style="font-size:11px; color:var(--muted); line-height:1.45;">加载 Stage-1 通用基础认知底座...</div>
+        <div id="soulChipsRow" style="display:flex; gap:5px; flex-wrap:wrap;"></div>
+        <div id="activeSoulSummary" style="font-size:11.4px; color:var(--text); background:rgba(6,8,14,0.72); border-radius:7px; padding:6px 8px; border:1px solid rgba(56,189,248,0.25);"></div>
+
+        <div id="baselineEditorBox" style="display:none; flex-direction:column; gap:5px; background:rgba(5,8,13,0.85); padding:8px; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--amber); font-weight:600;" id="baselineEditorTitle">Stage-2A · 个人基本信息认主训练（对标当前独立个体）</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+            <input id="bfName" placeholder="称呼/姓名 (如: 陈医生)" style="font-size:11.5px;" />
+            <input id="bfLoc" placeholder="常驻城市 (如: 北京海淀)" style="font-size:11.5px;" />
+            <input id="bfJob" placeholder="职业/专注 (如: 外科临床科研)" style="font-size:11.5px;" />
+            <select id="bfStyle" style="font-size:11.5px;">
+              <option value="direct">沟通画风: 极简干脆(急性子)</option>
+              <option value="warm">沟通画风: 温和松弛(慢聊共情)</option>
+              <option value="balanced">沟通画风: 均衡老搭档</option>
+            </select>
+            <input id="bfAllergy" placeholder="体质过敏/不耐受 (逗号分隔, 如: 花生,牛奶)" style="font-size:11.5px;" />
+            <input id="bfPrinciple" placeholder="原则底线 (逗号分隔, 如: 冰美式,深夜宵夜)" style="font-size:11.5px;" />
+            <input id="bfFav" placeholder="最爱食物 (如: 铜锅涮肉)" style="font-size:11.5px;" />
+            <input id="bfPet" placeholder="宠物/生活锚点 (如: 金毛叫可乐)" style="font-size:11.5px;" />
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:2px;">
+            <button class="btn-cyan" style="font-size:11.3px; flex:1;" onclick="submitBaselineImprint(false)">⚡ 刻入当前个体基线 (Stage 2A)</button>
+            <button class="btn-amber" style="font-size:11.3px; flex:1;" onclick="submitBaselineImprint(true)">🧬 从 Stage-1 分叉创建为新个体</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:rgba(74,222,128,0.5); background:linear-gradient(165deg, rgba(11,28,24,0.96), rgba(10,15,24,0.96));">
+        <div class="card-hd">
+          <span style="color:#4ade80">🎓 v13.0 师徒共生与三层皮层免疫网关 (不懂才请教 ➔ 刻入C突触 ➔ 拔线微秒应答)</span>
+          <button style="font-size:10.5px; padding:2px 7px;" onclick="toggleMentorConfigBox()">⚙️ 接口配置</button>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="mentorToggleBtn" class="btn-cyan" style="flex:1; font-weight:600; padding:7px 10px;" onclick="toggleMentorEnabled()">
+            🟢 导师在线 (不懂才请教) · 点击拔掉导师切100%纯C独立模式
+          </button>
+        </div>
+        <div id="mentorMetricsBar" style="font-size:11.3px; color:var(--text); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; background:rgba(6,8,14,0.72); padding:6px 8px; border-radius:7px; border:1px solid rgba(74,222,128,0.22);">
+          <span>请教导师: <strong>0</strong></span>
+          <span>已内化入C突触: <strong style="color:#4ade80">0</strong></span>
+          <span>🛡️拦截幻觉: <strong style="color:var(--amber)">0</strong></span>
+          <span>⚡纯C独立命中: <strong style="color:var(--cyan)">0</strong></span>
+        </div>
+        <div id="mentorRecentBox" style="font-size:11px; color:var(--muted); line-height:1.45;">
+          主权准则：所有对话先走 &lt;400 μs 纯 C11 双脑皮层；仅遇到真实认知盲区时请教导师，经【过敏/戒律否决 + 4跳因果失调检验 + 0.28薄护甲】刻入本地突触，拔掉导师后永久独立微秒应答。
+        </div>
+        <div id="mentorConfigBox" style="display:none; flex-direction:column; gap:5px; background:rgba(5,8,13,0.88); padding:8px; border-radius:8px; border:1px solid var(--border);">
+          <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:5px;">
+            <input id="mcBaseUrl" placeholder="OpenAI兼容 Base URL (默认本地 Ollama)" value="http://127.0.0.1:11434/v1" style="font-size:11.3px;" />
+            <input id="mcModel" placeholder="导师模型名 (如 qwen2.5:1.5b)" value="qwen2.5:1.5b" style="font-size:11.3px;" />
+          </div>
+          <div style="display:flex; gap:5px;">
+            <input id="mcApiKey" type="password" placeholder="API Key (本地 Ollama 留空；也可填 DeepSeek / OpenAI Key)" style="flex:1; font-size:11.3px;" />
+            <button class="btn-cyan" style="font-size:11.3px;" onclick="saveMentorConfig()">保存导师配置</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-lbl">L1 存活突触</div><div class="k-val" id="kSyn">0</div></div>
+        <div class="kpi"><div class="k-lbl">L2 概念/句式</div><div class="k-val" style="color:var(--purple)" id="kL2">0 / 0</div></div>
+        <div class="kpi"><div class="k-lbl">L3 母语记忆</div><div class="k-val" style="color:var(--teal)" id="kL3">0</div></div>
+        <div class="kpi"><div class="k-lbl">全脑总内存</div><div class="k-val" id="kRam">0 MB</div></div>
+      </div>
+
+      <div class="card" style="border-color:rgba(192,132,252,0.52); background:linear-gradient(165deg, rgba(18,16,34,0.95), rgba(10,15,24,0.95));">
+        <div class="card-hd">
+          <span style="color:var(--purple)">🧬 v12.0 零脚手架纯 C 高阶认知台 (小脑分层宏技能 · k元NMDA · 溯因 · 跨界创造 · 0汉字)</span>
+          <span id="genPurityBadge" class="pill pill-purple">0 模板纯净核</span>
+        </div>
+        <div id="genMetricsBar" style="font-size:11.3px; color:var(--muted); line-height:1.5;">加载纯 C 预测编码涌现核...</div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:2px;">
+          <span class="chip" style="border-color:rgba(45,212,191,0.55); color:var(--teal);" onclick="probeGenesisPlan('剧烈脱水|机箱积热', '巡检出征')">⚙️ 8步分层宏技能: 脱水+积热➔巡检出征</span>
+          <span class="chip" onclick="probeGenesis('深夜手冲耶加')">🧪 未见组合: 深夜手冲耶加</span>
+          <span class="chip" onclick="probeGenesis('头孢胶囊配精酿啤酒')">⚡ 2元NMDA零样本: 头孢+精酿啤酒</span>
+          <span class="chip" onclick="probeGenesis('剧烈脱水保钾利尿剂配鲜榨橙汁')">🔺 3元NMDA三联征: 脱水+利尿剂+橙汁</span>
+          <span class="chip" onclick="probeGenesisPlan('剧烈脱水', '补液平衡')">🧭 小脑宏技能反射: 脱水➔补液平衡</span>
+          <span class="chip" onclick="probeGenesisAbduce('双硫仑危象', '头孢胶囊')">🕵️ 反事实溯因: 头孢+双硫仑危象</span>
+          <span class="chip" style="border-color:rgba(251,191,36,0.55); color:var(--amber);" onclick="probeGenesisDream('风道积灰')">💡 纯C跨界奇思妙想: 脉冲芯片➔风道过热</span>
+          <span class="chip" onclick="probeGenesis('拓扑磁单极子')">🔭 未知概念: 拓扑磁单极子</span>
+        </div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:2px;">
+          <button class="btn-rose" style="font-size:11px; padding:4px 8px;" onclick="triggerGenesisShock('lactose_shock')">⚡ 注入现实突变: 温牛奶致胃痛(-0.95)</button>
+          <button style="font-size:11px; padding:4px 8px;" onclick="triggerGenesisShock('reset_wm')">🧹 清空工作记忆(WM)</button>
+          <button style="font-size:11px; padding:4px 8px;" onclick="triggerGenesisShock('reset')">🔄 恢复初始涌现核</button>
+        </div>
+        <div style="display:flex; gap:6px; margin-top:2px;">
+          <input id="genStimInput" style="flex:1;" value="深夜手冲耶加" placeholder="输入原始未分词刺激测试纯C吸引子造句..." />
+          <button class="btn-purple" onclick="runGenesisStim()">纯 C 自由能推演</button>
+        </div>
+        <div style="display:flex; gap:5px; margin-top:2px; align-items:center;">
+          <input id="genExpInput" style="flex:1; font-size:11.3px;" value="夜宵冰镇啤酒|会导致尿酸飙升" placeholder="在线投喂原始无分词新经验 (如: 冰镇啤酒|会导致尿酸飙升)..." />
+          <input id="genValInput" type="number" step="0.1" value="-0.85" style="width:58px; font-size:11.3px; text-align:center;" title="内感受效价 Valence [-1, +1]" />
+          <button class="btn-cyan" style="font-size:11px; padding:5px 8px;" onclick="teachGenesisExp()">投喂新经验</button>
+        </div>
+        <div id="genResultBox" style="font-size:11.6px; color:var(--text); background:rgba(6,8,14,0.75); border-radius:7px; padding:7px 9px; border:1px solid rgba(192,132,252,0.22);">点击上方芯片，观察 0 汉字源码的纯 C 内核如何自发分词、多跳因果推演、最小化自由能并组出语料库外全新句子。</div>
+        <div id="genEmergentLex" style="font-size:11px; color:var(--muted); max-height:92px; overflow-y:auto;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span style="color:var(--teal)">🧠 三层母语分布语义皮层 (128维无反向传播词义涌现探测)</span>
+          <span id="l3PrunedInfo" style="color:var(--muted); font-weight:400;"></span>
+        </div>
+        <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+          <input id="semProbeInput" value="雨" maxlength="2" style="width:46px; text-align:center;" />
+          <button class="btn-cyan" onclick="probeSemantic()">探测近邻微柱</button>
+          <span class="chip" onclick="probeChar('雨')">雨</span>
+          <span class="chip" onclick="probeChar('饿')">饿</span>
+          <span class="chip" onclick="probeChar('辣')">辣</span>
+          <span class="chip" onclick="probeChar('眠')">眠</span>
+        </div>
+        <div id="semNeighborsBox" style="font-size:11.5px; color:var(--text);">点击上方字柱查看 C 内核自发聚出的 128 维语义邻域...</div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span style="color:var(--cyan)">🎭 双向人格调质 · 主人底线 & 海马体自传记忆槽</span>
+        </div>
+        <div id="personaPanel" style="display:flex; flex-direction:column; gap:5px; font-size:11.5px;"></div>
+        <div id="principlesList" style="display:flex; flex-direction:column; gap:4px; font-size:11.5px;"></div>
+        <div id="autofactsList" style="display:flex; flex-direction:column; gap:4px; font-size:11.5px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span>💓 Mac 物理脉搏探针（听脉搏，不偷窥）</span>
+          <span id="inhVal" style="color:var(--amber)">I_inh = 0.00</span>
+        </div>
+        <div id="pulseText" style="font-size:11.8px; color:var(--text);">检测中...</div>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button onclick="setPulseMode(null)">真实 Mac 脉搏</button>
+          <button onclick="setPulseMode('deep_flow')">模拟: 敲键盘赶工(憋回嘴边)</button>
+          <button onclick="setPulseMode('breathing_window')">模拟: 停手歇气(敞开窗口)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span>⚡ C 潜意识牵挂池 & 外部线索联想点火</span>
+          <span id="tensionCount" style="color:var(--muted)">0 条牵挂</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input id="stimInput" style="flex:1;" value="刚刷到超导磁悬浮新突破" placeholder="模拟后台撞见的外部新线索..." />
+          <button class="btn-amber" onclick="fireStimulus()">投喂线索撞击</button>
+        </div>
+        <div id="pulseFeedback" style="font-size:11.5px; color:var(--amber);"></div>
+        <div id="tensionList" style="display:flex; flex-direction:column; gap:5px; max-height:125px; overflow-y:auto;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span style="color:var(--purple)">🔭 昼夜自主睡眠进化 &amp; 好奇心主动求知池 (Phase 4 &amp; 5)</span>
+          <span id="circadianBadge" style="color:var(--muted); font-weight:400;">0 夜进化 · L1➔L3 +0</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-purple" onclick="runCircadianSleep()">🌌 模拟入夜自动睡眠进化 (代谢+反向蒸馏L3+梦境产好奇心)</button>
+        </div>
+        <div id="curiosityList" style="display:flex; flex-direction:column; gap:5px; max-height:130px; overflow-y:auto;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><span>⏳ 物理内存级代谢遗忘 &amp; 节律控制</span></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-amber" onclick="ffPacemaker(50)">⏩ 节律快进 +50分钟 (测下一轮喝水)</button>
+          <button class="btn-rose" onclick="runDecay(48)">⏳ 代谢推进 +48h (free 弱突触)</button>
+          <button class="btn-cyan" onclick="runREM()">🌙 单独运行 REM 巩固</button>
+        </div>
+        <div id="metaFeedback" style="font-size:11.5px; color:var(--muted);"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <span>🩺 多日运行健康黑匣子 &amp; 自演进轨迹</span>
+          <span id="healthBadge" style="color:var(--teal); font-weight:500;">🟢 皮层稳态健康</span>
+        </div>
+        <div id="journalList" style="display:flex; flex-direction:column; gap:4px; max-height:115px; overflow-y:auto; font-size:11.3px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><span style="color:var(--purple)">🌌 二层无监督涌现概念簇 (L2A) & 句法图式 (L2B)</span></div>
+        <div id="l2Topology" style="display:flex; flex-direction:column; gap:5px; max-height:240px; overflow-y:auto;"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    if (window.innerWidth <= 920) {
+      document.getElementById('mobToggle').style.display = 'inline-block';
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c]));
+    }
+
+    let lastHistoryLen = -1;
+    let lastRenderedTs = 0;
+    let lastSoulId = '';
+
+    function syncBaselineForm(bp) {
+      if (!bp) return;
+      document.getElementById('bfName').value = bp.name || '';
+      document.getElementById('bfLoc').value = bp.location || '';
+      document.getElementById('bfJob').value = bp.occupation || '';
+      document.getElementById('bfStyle').value = bp.comm_style || 'balanced';
+      document.getElementById('bfAllergy').value = (bp.allergies || []).join(', ');
+      document.getElementById('bfPrinciple').value = (bp.principles || []).join(', ');
+      document.getElementById('bfFav').value = (bp.favorites || []).join(', ');
+      document.getElementById('bfPet').value = bp.pet_or_hobby || '';
+    }
+
+    function renderState(st) {
+      if (!st) return;
+      if (st.lan_url) document.getElementById('lanPill').textContent = '手机同网直连: ' + st.lan_url;
+
+      const s = st.stats || {};
+      window.__lastStats = s;
+      const soulsInfo = st.souls || null;
+      let soulSwitched = false;
+      if (soulsInfo) {
+        const bm = soulsInfo.base_cognition || {};
+        const act = soulsInfo.active_soul || {};
+        const list = soulsInfo.souls || [];
+        if (act.soul_id && act.soul_id !== lastSoulId) {
+          soulSwitched = true;
+          lastSoulId = act.soul_id;
+          syncBaselineForm(act.baseline_profile || {});
+        }
+        document.getElementById('activeStagePill').textContent = act.stage_label || 'Stage 2A';
+        document.getElementById('baseCognitionBar').innerHTML =
+          `<strong>Stage-1 通用底座：</strong>${(bm.l3_universal_dialogues ?? 60620).toLocaleString()} 母语 · ` +
+          `${bm.l2_universal_concepts ?? 11} 通用簇 · ${bm.universal_causal_edges ?? 14} 通用生理链 · ` +
+          `<span style="color:var(--teal)">个人偏见=${bm.personal_autofacts_baked ?? 0}</span> (CPU结晶 ${bm.total_build_ms ?? 720}ms)`;
+
+        const sel = document.getElementById('headerSoulSelect');
+        sel.innerHTML = list.map(it =>
+          `<option value="${esc(it.soul_id)}" ${it.soul_id === act.soul_id ? 'selected' : ''}>👤 ${esc(it.display_name)}</option>`
+        ).join('');
+
+        document.getElementById('soulChipsRow').innerHTML = list.map(it => {
+          const activeStyle = it.soul_id === act.soul_id
+            ? 'border-color:var(--cyan); color:var(--cyan); background:rgba(56,189,248,0.16); font-weight:600;'
+            : '';
+          return `<span class="chip" style="${activeStyle}" onclick="switchSoul('${esc(it.soul_id)}')">👤 ${esc(it.display_name)}</span>`;
+        }).join('') + `<span class="chip" style="border-color:rgba(251,191,36,0.45); color:var(--amber);" onclick="forkBlankEmbryo()">🌱 分叉空白胚胎(仅Stage-1)</span>`;
+
+        const bp = act.baseline_profile || {};
+        const tags = [];
+        if (bp.location) tags.push(`📍${bp.location}`);
+        if (bp.occupation) tags.push(`💼${bp.occupation}`);
+        if ((bp.allergies || []).length) tags.push(`🚨过敏:${bp.allergies.join('/')}`);
+        if ((bp.principles || []).length) tags.push(`🛡️戒:${bp.principles.join('/')}`);
+        if ((bp.favorites || []).length) tags.push(`🍲爱吃:${bp.favorites.join('/')}`);
+        if (bp.pet_or_hobby) tags.push(`🐾${bp.pet_or_hobby}`);
+        document.getElementById('activeSoulSummary').innerHTML =
+          `<div><strong>当前独立大脑：</strong><span style="color:var(--cyan)">${esc(act.display_name || act.soul_id)}</span> ` +
+          `<span style="color:var(--muted); font-size:10.8px;">(分叉耗时 ${act.fork_ms ?? 12}ms · 专属训练 ${act.personal_turns_trained ?? 0} 轮)</span></div>` +
+          `<div style="color:var(--muted); font-size:11px; margin-top:2px;">${tags.length ? esc(tags.join(' · ')) : '🌱 当前为纯净 Stage-1 通用基础认知态（0 个人记忆，点击右上「编辑认主基线」或直接聊天开始认主！）'}</div>`;
+      }
+      const gen = st.genesis || null;
+      const mnt = st.mentor || null;
+      if (mnt && mnt.config) {
+        window.__mentorEnabled = !!mnt.config.enabled;
+        const mBtn = document.getElementById('mentorToggleBtn');
+        if (mBtn) {
+          if (mnt.config.enabled) {
+            mBtn.textContent = `🟢 导师在线 (${mnt.config.model}) · 点击拔掉导师切 100% 纯 C 断网独立模式`;
+            mBtn.style.background = 'rgba(74,222,128,0.16)';
+            mBtn.style.borderColor = 'rgba(74,222,128,0.55)';
+            mBtn.style.color = '#4ade80';
+          } else {
+            mBtn.textContent = `🔌 已拔掉导师 (100% 纯 C11 断网独立模式) · 点击重新接通导师`;
+            mBtn.style.background = 'rgba(251,191,36,0.16)';
+            mBtn.style.borderColor = 'rgba(251,191,36,0.55)';
+            mBtn.style.color = 'var(--amber)';
+          }
+        }
+        const mm = mnt.metrics || s.mentor_metrics || {};
+        const v14 = s.v14_native_cortex || {};
+        const mBar = document.getElementById('mentorMetricsBar');
+        if (mBar) {
+          mBar.innerHTML =
+            `<span>请教导师: <strong>${mm.consults ?? 0}</strong></span>` +
+            `<span>内化入C突触: <strong style="color:#4ade80">${mm.lessons_internalized ?? 0}</strong></span>` +
+            `<span>🛡️拦截幻觉: <strong style="color:var(--amber)">${mm.hallucinations_rejected ?? 0}</strong></span>` +
+            `<span>⚡纯C命中: <strong style="color:var(--cyan)">${mm.autonomous_hits ?? 0}</strong></span>` +
+            `<span>🧠丘脑/句法核: <strong style="color:var(--purple)">${v14.thalamic_protos ?? 0}/${v14.rel_schemas ?? 0}</strong></span>`;
+        }
+        const mBox = document.getElementById('mentorRecentBox');
+        const lessons = mnt.recent_lessons || [];
+        if (mBox && lessons.length > 0) {
+          mBox.innerHTML = lessons.slice(0, 2).map(it =>
+            `<div style="margin-top:2px;">🎓 <strong>已刻入C突触：</strong>「${esc(it.question)}」➔ <span style="color:var(--teal)">${esc((it.reply_preview || '').slice(0, 42))}...</span></div>`
+          ).join('');
+        }
+        if (document.getElementById('mentorConfigBox').style.display === 'none') {
+          document.getElementById('mcBaseUrl').value = mnt.config.base_url || 'http://127.0.0.1:11434/v1';
+          document.getElementById('mcModel').value = mnt.config.model || 'qwen2.5:1.5b';
+        }
+      }
+      if (gen && gen.telemetry) {
+        const gt = gen.telemetry;
+        const gm = gen.meta || {};
+        const pur = gm.source_purity || {};
+        document.getElementById('genPurityBadge').textContent =
+          `硬编码汉字=${pur.cjk_chars_in_engine ?? 0} · 正则=${pur.regex_imports_in_engine ?? 0}`;
+        document.getElementById('genMetricsBar').innerHTML =
+          `变分自由能 F: <strong style="color:var(--cyan)">${gt.initial_free_energy} ➔ ${gt.rolling_free_energy} bits/char</strong> · ` +
+          `涌现 <strong style="color:var(--teal)">${gt.emergent_chunks} 词 / ${gt.emergent_roles} 簇 / ${gt.world_inhibitory_synapses ?? 1} 抑制 / ${gt.world_conjunctive_synapses ?? 0} NMDA(含${gt.world_higher_order_synapses ?? 0}k元) / ${gt.procedural_skills ?? 0} 宏技能</strong> · ` +
+          `WM痕迹=<strong style="color:var(--purple)">${gt.working_memory_active ?? 0}</strong> · Kamin阻断 <strong style="color:var(--amber)">${gm.kamin_blocking_suppression_pct ?? 99.7}%</strong>`;
+        const ops = (gen.emergent_operators || []).slice(0, 8).join(' / ');
+        const rolesHtml = (gen.emergent_roles || []).slice(0, 4)
+          .map(r => `[R${r.role_id}: ${esc(r.members.slice(0, 4).join(', '))}]`).join(' ');
+        document.getElementById('genEmergentLex').innerHTML =
+          `<div><strong>涌现算子：</strong>${esc(ops)}</div><div><strong>涌现语法簇：</strong>${rolesHtml}</div>`;
+      }
+      document.getElementById('kSyn').textContent = (s.live_synapses ?? 0).toLocaleString();
+      document.getElementById('kL2').textContent = `${s.l2_concepts_count ?? 0} / ${s.l2_schemas_count ?? 0}`;
+      document.getElementById('kL3').textContent = (s.l3_dialogue_memories ?? 0).toLocaleString();
+      document.getElementById('kRam').textContent = `${s.total_cortex_ram_mb ?? 0} MB`;
+      document.getElementById('l3PrunedInfo').textContent = s.l3_stop_postings_pruned
+        ? `已睡眠修剪 ${(s.l3_stop_postings_pruned).toLocaleString()} 条冗余连接`
+        : '';
+
+      const p = st.pulse || {};
+      document.getElementById('inhVal').textContent = `I_inh = ${(p.inhibitory_current ?? 0).toFixed(2)}`;
+      document.getElementById('pulseText').textContent = p.description || '';
+
+      // Render Dual-Personality Neuromodulators & Owner Principles
+      const per = s.persona || {};
+      const pBars = [
+        ['🦴 SOMA 自体傲骨立场 (抗顺从)', per.self_backbone ?? 0.88, 'var(--purple)'],
+        ['🔥 镜像干脆锐度 (随主人急性子演化)', per.owner_directness ?? 0.35, 'var(--amber)'],
+        ['✨ 探索多巴胺兴奋度 (聊硬科技飙升)', per.curiosity_dopamine ?? 0.62, 'var(--cyan)'],
+        ['🤝 共生默契信任值', per.bond_trust ?? 0.50, 'var(--teal)'],
+      ];
+      document.getElementById('personaPanel').innerHTML = pBars.map(([lbl, val, col]) => `
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="width:195px; color:var(--muted);">${lbl}</span>
+          <div style="flex:1; height:6px; background:#06080b; border-radius:3px; overflow:hidden;">
+            <div style="height:100%; width:${Math.round(val*100)}%; background:${col};"></div>
+          </div>
+          <span style="width:34px; text-align:right;">${Number(val).toFixed(2)}</span>
+        </div>`).join('');
+
+      const prList = s.owner_principles || [];
+      document.getElementById('principlesList').innerHTML = prList.length
+        ? prList.map(pr => `
+            <div class="item-row" style="border-color:rgba(251,113,133,0.38);">
+              <span>🛡️ 主人底线：拒碰「${esc(pr.taboo)}」</span>
+              <span style="color:var(--rose);">已拦截冲动 ${pr.intercepts} 次</span>
+            </div>`).join('')
+        : '<div style="color:var(--muted);">暂未刻录主人禁忌底线（试试发「我的原则是不碰套壳快钱」）</div>';
+
+      const afList = s.owner_autofacts || [];
+      document.getElementById('autofactsList').innerHTML = afList.length
+        ? afList.map(af => {
+            const txt = af.predicate === '对过敏'
+              ? `🧬 海马体记忆：主人对「<strong style="color:var(--rose)">${esc(af.value)}</strong>」过敏`
+              : (af.category === 6
+                  ? `🧬 海马体更新：主人对「<strong style="color:var(--teal)">${esc(af.value)}</strong>」已脱敏解除禁忌`
+                  : `🧬 海马体记忆：主人${esc(af.predicate)}「<strong style="color:var(--cyan)">${esc(af.value)}</strong>」`);
+            return `<div class="item-row" style="border-color:rgba(56,189,248,0.35);"><span>${txt}</span></div>`;
+          }).join('')
+        : '<div style="color:var(--muted);">暂未刻录自传记忆（试试聊喜好/住址/宠物，如「我最爱吃清蒸鲈鱼」）</div>';
+
+      // Render tensions
+      const tensions = s.subconscious_tensions || [];
+      document.getElementById('tensionCount').textContent = `${tensions.length} 条牵挂`;
+      const tBox = document.getElementById('tensionList');
+      tBox.innerHTML = tensions.length
+        ? tensions.map(t => {
+            const statusHtml = t.cooldown_min > 0
+              ? `<span class="pill">🟢 饱足冷却 (${t.cooldown_min}m)</span>`
+              : `${t.pending_mouth ? '<span class="mouth-tag">憋在嘴边</span> ' : ''}<span style="color:var(--muted)">V=${t.voltage.toFixed(2)}</span>`;
+            return `
+            <div class="item-row">
+              <span>${esc(t.text)}</span>
+              <span>${statusHtml}</span>
+            </div>`;
+          }).join('')
+        : '<div style="font-size:11.5px;color:var(--muted);">暂无未释放牵挂（在左侧聊一句「随时提醒我喝水」或「我最近在琢磨...」即可种下活突触）</div>';
+
+      // Render Phase 4 & 5 Circadian Evolution & Epistemic Curiosity Pool
+      document.getElementById('circadianBadge').textContent =
+        `${s.circadian_cycles ?? 0} 夜进化 · L1➔L3 反向蒸馏 +${s.l3_reverse_distilled_total ?? 0}`;
+      const cGaps = s.curiosity_gaps || [];
+      const awaitingCur = Boolean(s.awaiting_curiosity);
+      document.getElementById('curiosityList').innerHTML = cGaps.length
+        ? cGaps.map((g, idx) => {
+            const icon = g.kind === 'blindspot' ? '🔭 盲区求知' : '💭 梦境跨界';
+            let badge = '';
+            if (g.resolved) {
+              badge = '<span class="pill">✅ 已内化学会</span>';
+            } else if (awaitingCur && idx === 0) {
+              badge = '<span class="pill-purple pill">🗣️ 已提问·等你随口解答</span>';
+            } else {
+              badge = `<span class="mouth-tag">待求知 V=${Number(g.voltage).toFixed(2)}</span>`;
+            }
+            return `
+              <div class="item-row" style="border-color:rgba(192,132,252,0.34);">
+                <span><strong>${icon}：</strong>${esc(g.label)}</span>
+                <span>${badge}</span>
+              </div>`;
+          }).join('')
+        : '<div style="font-size:11.5px;color:var(--muted);">暂无未解好奇心（问一个它不知道的盲区或点上方「模拟入夜自动睡眠进化」，看它做梦撞出新问题主动请教你！）</div>';
+
+      // Render Multi-Day Cortical Health Watchdog & Black-Box Journal
+      const hlth = s.health || {};
+      const hEl = document.getElementById('healthBadge');
+      hEl.textContent = hlth.status_text || '🟢 皮层稳态健康';
+      hEl.style.color = hlth.healthy === false ? 'var(--rose)' : 'var(--teal)';
+
+      const jItems = st.journal || [];
+      document.getElementById('journalList').innerHTML = jItems.length
+        ? jItems.map(j => `
+            <div class="item-row">
+              <span><span style="color:var(--muted)">[${esc(j.time_str)}]</span> ${esc(j.summary)}</span>
+            </div>`).join('')
+        : '<div style="color:var(--muted);">黑匣子已就绪：后续每一夜自动睡眠、百科自习与记忆演进都将持久化记录在此</div>';
+
+      // Render L2 concepts & schemas
+      const l2Box = document.getElementById('l2Topology');
+      let l2Html = '';
+      (s.l2_concepts || []).forEach(c => {
+        l2Html += `
+          <div class="item-row" style="border-color:rgba(192,132,252,0.28);">
+            <div><strong style="color:var(--purple);">[概念 #${c.concept_id}]</strong> { ${esc(c.members.join(', '))} }</div>
+            <span style="color:var(--muted)">S=${c.armor.toFixed(2)}</span>
+          </div>`;
+      });
+      (s.l2_schemas || []).forEach(sc => {
+        l2Html += `
+          <div class="item-row" style="border-color:rgba(45,212,191,0.28);">
+            <div><strong style="color:var(--teal);">[句式 #${sc.schema_id}]</strong> ${esc(sc.pattern)}</div>
+            <span style="color:var(--muted)">${sc.hits}次</span>
+          </div>`;
+      });
+      l2Box.innerHTML = l2Html;
+
+      // Only re-render chat DOM when a new message actually arrives (prevents scroll jump while reading!)
+      const hist = st.chat_history || [];
+      const latestTs = hist.length ? hist[hist.length - 1].ts : 0;
+      if (soulSwitched || hist.length !== lastHistoryLen || latestTs !== lastRenderedTs) {
+        lastHistoryLen = hist.length;
+        lastRenderedTs = latestTs;
+        const chatBox = document.getElementById('chatMessages');
+        chatBox.innerHTML = hist.map(m => {
+          const isPro = m.device === 'proactive_spike';
+          const isCur = m.device === 'curiosity_spike';
+          const cls = `msg ${m.role === 'user' ? 'user' : 'assistant'} ${isPro ? 'proactive' : ''} ${isCur ? 'curiosity' : ''}`;
+          const who = m.role === 'user' ? `主人 · ${m.device}` : `SOMA · ${m.meta || ''}`;
+          return `
+            <div class="${cls}">
+              <div class="msg-meta">${esc(who)}</div>
+              <div class="bubble">${esc(m.text)}</div>
+            </div>`;
+        }).join('');
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    async function loadState() {
+      const r = await fetch('/api/state');
+      renderState(await r.json());
+    }
+
+    async function sendChatText(text) {
+      if (!text) return;
+      const device = document.getElementById('deviceSel').value;
+      const r = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text, device})
+      });
+      const d = await r.json();
+      renderState(d.state);
+    }
+
+    function onSubmitChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const t = inp.value.trim();
+      if (!t) return;
+      inp.value = '';
+      sendChatText(t);
+    }
+
+    function sendQuick(text) {
+      sendChatText(text);
+    }
+
+    async function setPulseMode(mode) {
+      const r = await fetch('/api/pulse_mode', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({mode})
+      });
+      const d = await r.json();
+      renderState(d.state);
+    }
+
+    async function fireStimulus() {
+      const stim = document.getElementById('stimInput').value.trim();
+      const r = await fetch('/api/stimulus', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({stimulus: stim})
+      });
+      const d = await r.json();
+      const pr = d.pulse_result || {};
+      const fb = document.getElementById('pulseFeedback');
+      if (pr.status === 'inhibited_pending_mouth') {
+        fb.textContent = `🤫 突触电位已冲到 V=${pr.voltage}，但检测到你正在高频敲键盘忙，已憋回嘴边（pending_mouth）！切到「停手歇气」再点一次看看。`;
+      } else if (pr.status === 'spiked') {
+        fb.textContent = `⚡ 突触冲破阈值 (V=${pr.voltage}, ${pr.elapsed_us} μs)，已在左侧聊天框主动顺嘴提醒！`;
+      } else {
+        fb.textContent = `静默：当前线索未撞上足够高张力的潜意识牵挂 (最高 V=${pr.voltage})`;
+      }
+      renderState(d.state);
+    }
+
+    async function ffPacemaker(minutes) {
+      const r = await fetch('/api/pacemaker_ff', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({minutes})
+      });
+      const d = await r.json();
+      const tk = d.tick || {};
+      if (tk.status === 'spiked') {
+        document.getElementById('metaFeedback').textContent = `快进 +${minutes}m：生理周期蓄满，已在左侧聊天框提醒一次（在主人回应前已锁定防二次刷屏）！`;
+      } else if (tk.status === 'inhibited_pending_mouth') {
+        document.getElementById('metaFeedback').textContent = `快进 +${minutes}m：已蓄满但检测到你在忙，憋在嘴边等空档！`;
+      } else {
+        document.getElementById('metaFeedback').textContent = `快进 +${minutes}m：已消耗饱足冷却或推进蓄电（若上一条提醒你还没回话，防刷屏锁将保持安静）。`;
+      }
+      renderState(d.state);
+    }
+
+    async function runDecay(hours) {
+      const r = await fetch('/api/decay', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({hours})
+      });
+      const d = await r.json();
+      document.getElementById('metaFeedback').textContent =
+        `已推进 +${hours}h：从 C 堆内存物理 free 释放了 ${d.decay.pruned_synapses} 根弱突触，剩余核心突触 ${d.decay.synapses_after} 根。`;
+      renderState(d.state);
+    }
+
+    async function runCircadianSleep() {
+      const r = await fetch('/api/circadian_sleep', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({decay_hours: 16})
+      });
+      const d = await r.json();
+      const c = d.circadian || {};
+      const cur = d.curiosity || {};
+      let note = `第 ${c.circadian_cycles} 夜自主进化完成 (${c.elapsed_ms} ms)：free 弱突触 ${c.pruned_synapses} 根，白天新知反向蒸馏入 L3 +${c.l3_reverse_distilled} 条`;
+      if (cur.status === 'spiked') {
+        note += '，且醒来已在左侧主动向你提出求知问题！';
+      } else if (cur.status === 'inhibited_pending_mouth') {
+        note += '，梦境新问题已生成（因你在敲键盘忙暂时憋在嘴边）！';
+      }
+      document.getElementById('metaFeedback').textContent = note;
+      renderState(d.state);
+    }
+
+    async function runREM() {
+      const r = await fetch('/api/rem', {method: 'POST', body: '{}'});
+      const d = await r.json();
+      document.getElementById('metaFeedback').textContent =
+        `REM 睡眠完成 (${d.rem.elapsed_us} μs)：加固 ${d.rem.consolidated_links} 条连接，活跃概念簇 ${d.rem.concepts_active} 个 / 句式 ${d.rem.schemas_active} 个。`;
+      renderState(d.state);
+    }
+
+    async function probeSemantic() {
+      const tok = document.getElementById('semProbeInput').value.trim() || '雨';
+      const r = await fetch('/api/nearest_words', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({token: tok})
+      });
+      const d = await r.json();
+      const box = document.getElementById('semNeighborsBox');
+      if (d.neighbors && d.neighbors.length) {
+        box.innerHTML = `「<strong style="color:var(--cyan)">${esc(d.token)}</strong>」128维近邻 ➔ ` +
+          d.neighbors.map(n => `<span class="pill" style="margin-right:4px;">${esc(n.token)} (${n.similarity})</span>`).join('');
+      } else {
+        box.textContent = `「${d.token}」暂未形成显著分布语义邻域`;
+      }
+    }
+
+    function probeChar(ch) {
+      document.getElementById('semProbeInput').value = ch;
+      probeSemantic();
+    }
+
+    async function runGenesisStim() {
+      const stim = document.getElementById('genStimInput').value.trim();
+      if (!stim) return;
+      const r = await fetch('/api/genesis/stimulate', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({stimulus: stim})
+      });
+      const d = await r.json();
+      const res = d.result || {};
+      const seg = (res.segmented_stimulus || []).join(' / ');
+      const chain = ((res.mental_rollout || []).join(' ➔ ').replace(' ➔ | ➔ ', ' ｜ ')) || '无已知因果 (触发求知态)';
+      const novelTag = res.novel_out_of_corpus
+        ? '<span class="pill" style="color:var(--teal)">✅ 语料库外全新自组句</span>'
+        : '<span class="pill">记忆复现</span>';
+      const actionMeta = (res.mode === 'epistemic_curiosity_inquiry' || !res.chosen_remedy)
+        ? `自由能求知态 (G=${res.expected_free_energy})`
+        : `自由能选药: ${esc(res.chosen_remedy)} (G=${res.expected_free_energy})`;
+      document.getElementById('genResultBox').innerHTML =
+        `<div style="margin-bottom:4px;"><strong>纯 C 自组装输出：</strong><span style="color:var(--cyan); font-weight:600;">「${esc(res.response || '')}」</span> ${novelTag} <span style="color:var(--muted)">(${res.elapsed_us} μs)</span></div>` +
+        `<div style="font-size:11px; color:var(--muted);">Viterbi切分: [${esc(seg)}] · 脑内推演: [${esc(chain)}] · ${actionMeta}</div>`;
+      loadState();
+    }
+
+    async function probeGenesisPlan(initState, goalState) {
+      const r = await fetch('/api/genesis/plan', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({init_state: initState, goal_state: goalState, max_steps: 5})
+      });
+      const d = await r.json();
+      const pl = d.plan || {};
+      const steps = (pl.actions || []).map((a, i) => `[${i+1}] ${esc(a)}`).join(' ➔ ');
+      document.getElementById('genResultBox').innerHTML =
+        `<div style="margin-bottom:4px;"><strong>🧭 纯 C 多步前置条件规划：</strong><span style="color:var(--teal); font-weight:600;">${steps} ➔ 达成「${esc(pl.terminal_state || '')}」</span> <span style="color:var(--muted)">(${pl.elapsed_us} μs)</span></div>` +
+        `<div style="font-size:11px; color:var(--muted);">初始态: [${esc(initState)}] · 目标态: [${esc(goalState)}] · 规划效用值 V=${pl.plan_value}</div>`;
+      loadState();
+    }
+
+    async function probeGenesisAbduce(obsEffect, knownCtx) {
+      const r = await fetch('/api/genesis/abduce', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({observed_effect: obsEffect, known_context: knownCtx})
+      });
+      const d = await r.json();
+      const ab = d.abduction || {};
+      const ch = (ab.hypothesis_chain || []).map(esc).join(' ➔ ');
+      document.getElementById('genResultBox').innerHTML =
+        `<div style="margin-bottom:4px;"><strong>🕵️ 纯 C 贝叶斯反事实溯因：</strong>锁定缺失触发源 <span style="color:var(--amber); font-weight:700;">「${esc(ab.abduced_root_cause || '')}」</span> <span style="color:var(--muted)">(后验置信度=${ab.posterior_confidence} · ${ab.elapsed_us} μs)</span></div>` +
+        `<div style="font-size:11px; color:var(--muted);">观测危机: [${esc(obsEffect)}] · 已知背景: [${esc(knownCtx)}] · 完整溯因链: [${ch}]</div>`;
+      loadState();
+    }
+
+    async function probeGenesisDream(focusTxt) {
+      const r = await fetch('/api/genesis/dream_invent', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({focus: focusTxt || ''})
+      });
+      const d = await r.json();
+      const inv = d.invention || {};
+      const novelTag = inv.novel_out_of_corpus
+        ? '<span class="pill" style="color:var(--teal)">✅ 语料库外跨界新假说</span>'
+        : '<span class="pill">假说合成</span>';
+      document.getElementById('genResultBox').innerHTML =
+        `<div style="margin-bottom:4px;"><strong>💡 纯 C 拓扑跨界发明：</strong><span style="color:var(--amber); font-weight:700;">「${esc(inv.novel_c_utterance || '')}」</span> ${novelTag} <span style="color:var(--muted)">(契合度=${inv.bisociation_score} · ${inv.elapsed_us} μs)</span></div>` +
+        `<div style="font-size:11px; color:var(--muted);">跨子图机制嫁接: [${esc(inv.grafted_mechanism)} ⊣ ${esc(inv.source_analog_bottleneck)}] ⟹ 移植防护 [${esc(inv.target_root)} ➔ ${esc(inv.target_bottleneck)} ➔ ${esc(inv.target_hazard)}]</div>`;
+      loadState();
+    }
+
+    async function teachGenesisExp() {
+      const txt = document.getElementById('genExpInput').value.trim();
+      const val = parseFloat(document.getElementById('genValInput').value || '0');
+      if (!txt) return;
+      const r = await fetch('/api/genesis/experience', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text: txt, valence: val})
+      });
+      const d = await r.json();
+      renderState({stats: window.__lastStats || {}, genesis: d.genesis});
+      document.getElementById('genResultBox').innerHTML =
+        `<div style="color:var(--teal); font-weight:600;">🧬 已将无分词经验「${esc(txt)}」(效价=${val}) 实时长入纯 C 预测编码突触并重聚语法簇！</div>`;
+      loadState();
+    }
+
+    function probeGenesis(txt) {
+      document.getElementById('genStimInput').value = txt;
+      runGenesisStim();
+    }
+
+    async function triggerGenesisShock(kind) {
+      const r = await fetch('/api/genesis/shock', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({kind})
+      });
+      const d = await r.json();
+      if (d.note) {
+        document.getElementById('genResultBox').innerHTML =
+          `<div style="color:var(--amber); font-weight:600;">${esc(d.note)}</div>`;
+      }
+      if (kind === 'reset_wm') {
+        await loadState();
+        return;
+      }
+      await probeGenesis('深夜手冲耶加');
+    }
+
+    async function switchSoul(soulId) {
+      if (!soulId) return;
+      const r = await fetch('/api/souls/switch', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({soul_id: soulId})
+      });
+      const d = await r.json();
+      document.getElementById('genResultBox').textContent = '已切换至当前独立个体的纯 C 涌现皮层，点击上方芯片测测个体分化策略！';
+      renderState(d.state);
+    }
+
+    function toggleBaselineEditor() {
+      const box = document.getElementById('baselineEditorBox');
+      box.style.display = (box.style.display === 'none' || !box.style.display) ? 'flex' : 'none';
+    }
+
+    function openNewSoulCreator() {
+      const box = document.getElementById('baselineEditorBox');
+      box.style.display = 'flex';
+      syncBaselineForm({
+        name: '陈医生',
+        location: '北京海淀',
+        occupation: '神经外科科研',
+        comm_style: 'direct',
+        allergies: ['花生', '牛奶'],
+        principles: ['深夜浓茶'],
+        favorites: ['清汤涮羊肉'],
+        pet_or_hobby: '边牧叫闪电'
+      });
+      document.getElementById('baselineEditorTitle').textContent = '🧬 填写新个体基本信息并点右下「从 Stage-1 分叉创建为新个体」';
+    }
+
+    async function forkBlankEmbryo() {
+      const uid = 'embryo_' + Math.floor(1000 + Math.random() * 9000);
+      const r = await fetch('/api/souls/fork', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({soul_id: uid, display_name: `空白个体 (${uid})`, baseline: {}})
+      });
+      const d = await r.json();
+      renderState(d.state);
+    }
+
+    async function submitBaselineImprint(asNewSoul) {
+      const baseline = {
+        name: document.getElementById('bfName').value.trim(),
+        location: document.getElementById('bfLoc').value.trim(),
+        occupation: document.getElementById('bfJob').value.trim(),
+        comm_style: document.getElementById('bfStyle').value,
+        allergies: document.getElementById('bfAllergy').value.trim(),
+        principles: document.getElementById('bfPrinciple').value.trim(),
+        favorites: document.getElementById('bfFav').value.trim(),
+        pet_or_hobby: document.getElementById('bfPet').value.trim()
+      };
+      const url = asNewSoul ? '/api/souls/fork' : '/api/souls/imprint_baseline';
+      const payload = asNewSoul
+        ? {
+            soul_id: 'soul_' + Date.now().toString().slice(-5),
+            display_name: baseline.name ? `${baseline.name} (${baseline.occupation || '独立专属'})` : '新独立个体',
+            baseline
+          }
+        : baseline;
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const d = await r.json();
+      document.getElementById('baselineEditorBox').style.display = 'none';
+      renderState(d.state);
+    }
+
+    async function resetNursery() {
+      const r = await fetch('/api/reset_nursery', {method: 'POST', body: '{}'});
+      const d = await r.json();
+      document.getElementById('pulseFeedback').textContent = '';
+      document.getElementById('metaFeedback').textContent = '已从 Stage-1 通用基础认知底座重置当前个体皮层。';
+      renderState(d.state);
+    }
+
+    function toggleMentorConfigBox() {
+      const b = document.getElementById('mentorConfigBox');
+      b.style.display = b.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    async function toggleMentorEnabled() {
+      const nextVal = !window.__mentorEnabled;
+      const r = await fetch('/api/mentor/config', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({enabled: nextVal})
+      });
+      const d = await r.json();
+      renderState(d.state);
+    }
+
+    async function saveMentorConfig() {
+      const payload = {
+        base_url: document.getElementById('mcBaseUrl').value.trim(),
+        model: document.getElementById('mcModel').value.trim()
+      };
+      const ak = document.getElementById('mcApiKey').value.trim();
+      if (ak) payload.api_key = ak;
+      const r = await fetch('/api/mentor/config', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const d = await r.json();
+      document.getElementById('mentorConfigBox').style.display = 'none';
+      renderState(d.state);
+    }
+
+    loadState();
+    probeSemantic();
+    // Live cortical EEG & autonomous pacemaker push refresh every 2.5s
+    setInterval(loadState, 2500);
+  </script>
+</body>
+</html>

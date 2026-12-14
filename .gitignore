@@ -1,0 +1,28 @@
+# Secrets & Local Credentials (NEVER commit!)
+.env
+.env.*
+*.pem
+data/mentor_config.json
+
+# Compiled C binaries, LaTeX intermediates & Python bytecode
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.o
+.DS_Store
+paper/soma_arxiv.pdf
+
+# Live runtime brain checkpoints & personal Stage-2 souls
+# (Automatically crystallized on first boot in ~0.6s from data/corpus/curated_mother_tongue_v34.jsonl.gz)
+data/base_cognition_v8/
+data/souls/
+data/checkpoint/
+data/checkpoint_v1/
+data/checkpoint_v2/
+data/checkpoint_v3/
+
+# Optional raw datasets if downloaded locally
+data/corpus/naturalconv.json
+data/corpus/lccc_*.jsonl.gz
+data/corpus/curated_mother_tongue_v3.jsonl.gz

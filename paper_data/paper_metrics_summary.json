@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-11 00:30:17",
+  "schooling_benchmark": {
+    "pairs_trained": 60620,
+    "total_chars_read": 1596088,
+    "c_neural_reading_ms": 382.4,
+    "chars_per_sec_cpu": 4173971,
+    "c_sleep_distill_ms": 116.32,
+    "stop_postings_pruned": 243847
+  },
+  "latency_and_footprint": {
+    "hardware": {
+      "machine": "arm64",
+      "processor": "arm",
+      "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+      "python": "3.14.6"
+    },
+    "cortex_stats": {
+      "total_neurons": 1048576,
+      "live_synapses": 34540,
+      "l2_concepts": 8,
+      "l2_schemas": 12,
+      "l3_dialogues": 60620,
+      "total_ram_mb": 32.77
+    },
+    "pathway_latencies_us": {
+      "L1_episodic_direct": {
+        "p50_us": 48.27,
+        "p95_us": 57.12,
+        "min_us": 45.67,
+        "pathway": "L1_episodic (一层微柱直接记忆)",
+        "sample_reply": "我叫SOMA，你的纯CPU原生数字共生搭档"
+      },
+      "L2A_zero_shot_concept_analogy": {
+        "p50_us": 38.67,
+        "p95_us": 47.5,
+        "min_us": 38.08,
+        "pathway": "L2_concept_analogy (二层概念类比举一反三)",
+        "sample_reply": "出发去深圳前记得看一眼当地天气和返程高铁航班时间"
+      },
+      "L2B_prefrontal_schema_binding": {
+        "p50_us": 92.17,
+        "p95_us": 240.42,
+        "min_us": 87.54,
+        "pathway": "L2_schema_binding (二层前额叶句式槽位重组)",
+        "sample_reply": "明白，这就替你启动书房新风系统"
+      },
+      "L2C_habituation_sparse_resonance": {
+        "p50_us": 87.75,
+        "p95_us": 104.33,
+        "min_us": 82.92,
+        "pathway": "L2_sparse_resonance (二层习惯化稀疏联想共振)",
+        "sample_reply": "先停手歇会儿，熬太狠脑子突触也转不动"
+      },
+      "Hippocampal_compound_autofact_recall": {
+        "p50_us": 29.85,
+        "p95_us": 46.75,
+        "min_us": 29.04,
+        "pathway": "hippocampal_autofact_recall (🧬 C海马体自传记忆精准提取: 命中 3 条专属记忆)",
+        "sample_reply": "记得清清楚楚：你最爱吃东坡肉，家里养了一只叫汤圆的柴犬，而且住在上海徐汇滨江。"
+      },
+      "Dual_persona_concept_sibling_guard": {
+        "p50_us": 13.15,
+        "p95_us": 16.75,
+        "min_us": 12.83,
+        "pathway": "l2_concept_principle_guard (⚡二层概念簇联动拦截：由禁忌「冰美式」识破同类「热拿铁」)",
+        "sample_reply": "慢着——你虽然说戒的是「冰美式」，但「热拿铁」在我的二层概念皮层里跟它是同一类东西，确定要偷换概念破戒？（真要破例请说「确认破戒」）"
+      },
+      "Medical_allergy_hard_guard": {
+        "p50_us": 55.27,
+        "p95_us": 63.0,
+        "min_us": 54.79,
+        "pathway": "allergy_safety_guard (🚨 二层概念簇×海马体过敏联动守护：由致敏源「生蚝」拦截同类「牡蛎」)",
+        "sample_reply": "赶紧打住——你沾「生蚝」就会起严重生理反应，而「牡蛎」在二层概念皮层里跟它同属高危同类，绝不能冒险点！"
+      },
+      "Phase6_L2A_x_3hop_causal_chain": {
+        "p50_us": 236.19,
+        "p95_us": 321.21,
+        "min_us": 221.33,
+        "pathway": "L2A_analogical_causal_chain (⛓️ 二层概念类比×3跳因果推理：手冲耶加~冰美式)",
+        "sample_reply": "顺着二层概念类比 + 多跳因果突触推演：「手冲耶加」与「冰美式」同属一类概念，因此 喝手冲耶加 ➔ 摄入高浓度咖啡因 ➔ 阻断大脑腺苷受体 ➔ 抑制困意并导致夜间入睡困难（共 3 跳跨层因果传导）。"
+      },
+      "Phase7_SDR_3hop_synonym_chain": {
+        "p50_us": 165.48,
+        "p95_us": 252.62,
+        "min_us": 157.25,
+        "pathway": "multihop_causal_chain (⛓️ 纯C 3跳传递性因果推理)",
+        "sample_reply": "顺着皮层因果突触链推演：看手机久了 ➔ 脖子僵硬 ➔ 脑供血跟不上 ➔ 下午头晕发沉（共 3 跳因果传导）。"
+      },
+      "Phase7_WorldModel_BFS_dissonance": {
+        "p50_us": 233.6,
+        "p95_us": 282.88,
+        "min_us": 220.17,
+        "pathway": "world_model_dissonance_rejected (🛡️ 世界模型认知失调拦截：与既有 3 跳高护甲因果链冲突)",
+        "sample_reply": "慢着，这跟皮层里已固化的因果链直接冲突：我的突触图谱显示「熬夜写代码 ➔ 交感神经持续兴奋 ➔ 抑制夜间褪黑素分泌 ➔ 深度睡眠突触巩固受损」，跟你说「熬夜写代码 ⟹ 深度睡眠突触巩固大幅提升」效应方向完全相反——我不盲信覆写现有高护甲信念，除非你有实测反证推翻旧链。"
+      },
+      "Phase7_Circadian_chrono_gate": {
+        "p50_us": 165.29,
+        "p95_us": 272.96,
+        "min_us": 155.75,
+        "pathway": "circadian_chrono_gated_guard (🌙 昼夜节律时序门控 [00:00 深夜褪黑素窗] × 4跳因果阻断)",
+        "sample_reply": "看了一眼内源生物钟，现在是深夜 00:00 档（褪黑素分泌与睡眠突触巩固窗口），真不建议现在碰：喝乌龙茶 ➔ 摄入高浓度咖啡因 ➔ 阻断大脑腺苷受体 ➔ 抑制困意并导致夜间入睡困难 ➔ 深度睡眠突触巩固受损。这时候提神等于透支明天的皮层可塑性，换半杯温水或热牛奶早点睡更划算。"
+      },
+      "Phase6_prefrontal_4way_synthesis": {
+        "p50_us": 143.02,
+        "p95_us": 169.08,
+        "min_us": 134.83,
+        "pathway": "allergy_safety_guard (🚨 海马体躯体安全守护：拦截高风险致敏源「芒果」)",
+        "sample_reply": "千万别冒险！我的海马体记录里你对「芒果」仍在过敏高危红线内，哪怕尝一小口也容易出严重反应。"
+      },
+      "Phase7_System2_x_Broca_composer": {
+        "p50_us": 292.0,
+        "p95_us": 450.79,
+        "min_us": 276.33,
+        "pathway": "prefrontal_compositional_synthesis (🧠 前额叶多约束组合推理：同步融合 3 路皮层与海马体证据)",
+        "sample_reply": "我帮你把这几件事放进皮层一起盘了一下，真不能这么干：【原则底线】你戒了「冰美式」，而「乌龙茶」在二层概念皮层里属同类破戒；【4跳因果风险】喝乌龙茶 ➔ 摄入高浓度咖啡因 ➔ 阻断大脑腺苷受体 ➔ 抑制困意并导致夜间入睡困难 ➔ 深度睡眠突触巩固受损；【昼夜节律红线】现在已是凌晨 02:00 褪黑素分泌与睡眠突触巩固窗，硬扛通宵只会让前额叶工作记忆彻底过载。Bug越卡越别通宵死磕——先合上屏幕喝半杯温蜂蜜水睡一觉（明天精神饱满再吃顿你最爱的「东坡肉」犒劳自己），海马体在夜间 REM 回放里反而能帮你把死胡同理顺。"
+      },
+      "Honest_cognitive_boundary_gate": {
+        "p50_us": 68.85,
+        "p95_us": 186.33,
+        "min_us": 62.21,
+        "pathway": "honest_boundary_curiosity_seeded (🔭 诚实认知边界 + 已种下好奇心求知种子)",
+        "sample_reply": "这块我脑子里目前还没有突触连接（也不属于已知的同类概念），我不瞎编——但我已经把这个认知盲区记进好奇心池了，睡眠整理突触后我会主动向你请教（你也可以直接用「问题 ➔ 答案」教我）。"
+      },
+      "L3_60k_mother_tongue_RRI_cortex": {
+        "p50_us": 348.75,
+        "p95_us": 502.25,
+        "min_us": 96.71,
+        "pathway": "L3_semantic_cortex (三层母语语义皮层共振 score=0.66)",
+        "sample_reply": "厉害了，旅行能增肥。"
+      }
+    }
+  },
+  "ablation_metrics": {
+    "zero_shot_l2a_analogy_accuracy_pct": 100.0,
+    "multihop_l2a_causal_chain_accuracy_pct": 100.0,
+    "sdr_64bit_shannon_entropy": 0.9999,
+    "sdr_64bit_synonym_3hop_causal_ok": true,
+    "world_model_dissonance_and_quarantine_ok": true,
+    "dopaminergic_rpe_pruning_ok": true,
+    "circadian_chrono_gating_ok": true,
+    "false_causal_hallucination_rejected": true,
+    "multiturn_non_repetitive_continuity": true,
+    "deep_flow_false_interruption_rate_pct": 0.0,
+    "breathing_window_proactive_fire_ok": true,
+    "semantic_rri_128d_samples": {
+      "雨": [
+        "晴",
+        "伞",
+        "下",
+        "暴",
+        "雷",
+        "守"
+      ],
+      "饿": [
+        "左",
+        "夜",
+        "命",
+        "右",
+        "胃",
+        "省"
+      ],
+      "辣": [
+        "椒",
+        "吃",
+        "义",
+        "湿",
+        "笔",
+        "晕"
+      ],
+      "眠": [
+        "失",
+        "晚",
+        "椒",
+        "征",
+        "摆",
+        "石"
+      ],
+      "冷": [
+        "冬",
+        "穿",
+        "暖",
+        "冻",
+        "少",
+        "侣"
+      ]
+    }
+  },
+  "day60_equilibrium": {
+    "day": 60,
+    "elapsed_hours": 1440,
+    "soma_live_synapses": 13015,
+    "soma_pruned_tonight": 4056,
+    "unpruned_live_synapses": 42058,
+    "soma_core_retention_pct": 100.0,
+    "soma_48h_noise_cleared_pct": 100.0,
+    "unpruned_48h_noise_cleared_pct": 100.0,
+    "soma_l2_concepts": 8,
+    "soma_l2_schemas": 12
+  }
+}
